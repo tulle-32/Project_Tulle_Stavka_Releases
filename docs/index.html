@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06080d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ставка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Ставка — вклады, накопительные счета и портфель в одном окне">
+<meta property="og:description" content="Ставки больше сотни банков, ваш портфель и анализ «куда переложить деньги». Все данные остаются на вашем компьютере. Программа для Windows.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ставка — вклады, накопительные счета и портфель в одном окне">
 <title>Ставка — вклады, накопительные счета и портфель в одном окне</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="theme.css">
@@ -12,7 +19,7 @@
 <meta name="description" content="Ставка: ставки по вкладам и накопительным счетам банков, ваш портфель, анализ «куда переложить деньги» и расчёт дохода после налога. Ваши данные остаются на вашем компьютере. Программа для Windows.">
 <!--
   Страница «Скачать» для GitHub Pages репозитория выпусков. Один файл, без сервера, без внешних шрифтов и библиотек (посетитель ничего не отдаёт сторонним сайтам).
-  ВИД. Только тёмная тема, «премиальный» вид: большая типографика, мягкое свечение, стекло, плавные появления (уважает prefers-reduced-motion). Окно программы в первом экране нарисовано
+  ВИД. Три темы (тёмная по умолчанию, светлая, розовая; палитра в theme.css), «премиальный» вид: большая типографика, мягкое свечение, стекло, плавные появления (уважает prefers-reduced-motion). Окно программы в первом экране нарисовано
   разметкой с ВЫМЫШЛЕННЫМИ данными («Банк „Север“…»), а не снимком: на снимках с компьютера разработчика настоящие суммы и банки, публиковать их нельзя.
   КАК РАБОТАЕТ. Система человека определяется по браузеру: для Windows — большая кнопка на постоянный адрес последнего выпуска (releases/latest/download/StavkaApp-win-Setup.exe: имя файла
   не меняется от выпуска к выпуску), для остальных систем — «пока нет». Номер версии и «что нового» браузер спрашивает у открытого API выпусков GitHub (не ответил — страница работает без них).
@@ -30,6 +37,9 @@
   }
   .glow { position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--glow); }
   a { color:var(--accent2); text-decoration:none; } a:hover { text-decoration:underline; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  .skip { position:absolute; left:12px; top:-60px; z-index:30; padding:10px 16px; border-radius:10px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; }
+  .skip:focus { top:10px; text-decoration:none; }
   .wrap { width:100%; max-width:1120px; margin:0 auto; padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right)); }
   h1,h2,h3 { font-family:"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em; text-wrap:balance; margin:0; }
 
@@ -38,9 +48,10 @@
   nav .wrap { display:flex; align-items:center; gap:24px; height:60px; }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; }
   .logo { width:28px; height:28px; border-radius:8px; display:block; }
-  nav .links { margin-left:auto; display:flex; gap:22px; font-size:.95rem; } nav .links a { color:var(--muted); } nav .links a:hover { color:var(--fg); text-decoration:none; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; } nav .links a { color:var(--muted); } nav .links a:hover { color:var(--fg); text-decoration:none; }
   .pill { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; font-size:.95rem; }
   .pill:hover { text-decoration:none; background:var(--pill-hover); }
+  nav .links a.pill, nav .links a.pill:hover { color:var(--pill-fg); } /* общее правило ссылок шапки (серый) иначе перекрывает цвет текста кнопки */
 
   /* первый экран */
   .hero { padding-block:84px 40px; text-align:center; }
@@ -65,14 +76,17 @@
   .side { border-right:1px solid var(--line); padding:14px 10px; display:grid; gap:4px; align-content:start; font-size:.9rem; color:var(--muted); }
   .side div { padding:8px 12px; border-radius:10px; } .side .on { background:var(--side-on-bg); color:var(--side-on-fg); font-weight:600; }
   .main { padding:18px 20px; display:grid; gap:14px; align-content:start; }
-  .kpis { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:12px; }
-  .kpi { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
-  .kpi small { color:var(--dim); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
-  .kpi b { display:block; font-size:1.55rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; } .kpi .g { color:var(--ok); }
-  table.mock { width:100%; border-collapse:collapse; font-size:.86rem; font-variant-numeric:tabular-nums; }
-  .mock th { text-align:left; color:var(--dim); font-weight:500; padding:6px 8px; font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; }
-  .mock td { padding:8px; border-top:1px solid var(--line); } .mock td:nth-child(3) { color:var(--ok); font-weight:650; }
-  .tag { font-size:.7rem; padding:2px 8px; border-radius:999px; background:var(--tag-bg); color:var(--warn); margin-left:6px; }
+  .summary { display:grid; grid-template-columns:1fr 1fr 1fr; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+  .summary > div { padding:14px 16px; display:grid; gap:2px; align-content:start; } .summary > div + div { border-left:1px solid var(--line); }
+  .summary small { color:var(--dim); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
+  .summary small.n { text-transform:none; letter-spacing:0; font-size:.78rem; }
+  .summary b { display:block; font-size:1.55rem; letter-spacing:-.02em; font-variant-numeric:tabular-nums; } .summary .g { color:var(--ok); }
+  .summary .ev { display:flex; align-items:center; gap:8px; font-size:.88rem; } .summary .ev i { width:8px; height:8px; border-radius:50%; background:var(--ok); } .summary .ev i.w { background:var(--warn); }
+  .strip { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--tag-bg); border:1px solid var(--line); font-size:.88rem; }
+  .strip span { margin-left:auto; padding:5px 12px; border-radius:8px; border:1px solid var(--line-hover); font-size:.8rem; white-space:nowrap; }
+  .chart h4 { margin:0 0 10px; font-size:.9rem; font-weight:620; }
+  .bars { display:flex; align-items:flex-end; gap:8px; height:96px; }
+  .bars i { flex:1; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg,var(--accent2),var(--accent)); } .bars i.f { opacity:.28; }
   .note { text-align:center; margin-top:14px; color:var(--dim); font-size:.82rem; }
 
   /* разделы */
@@ -104,23 +118,26 @@
   footer { padding-block:72px 48px; color:var(--dim); font-size:.9rem; text-align:center; }
   footer a { color:var(--muted); }
   @media (max-width:760px) {
-    nav .links a:not(.pill) { display:none; } .hero { padding-top:56px; } .win { transform:none; } .win .body { grid-template-columns:1fr; } .side { display:none; }
-    .kpis { grid-template-columns:1fr 1fr; } .kpis .kpi:first-child { grid-column:1/-1; } .privacy { grid-template-columns:1fr; } .mock .hide-s { display:none; }
+    nav .wrap { gap:12px; } nav .links { gap:12px; } .pill { padding:8px 14px; }
+    nav .links a:not(.pill):not(.keep) { display:none; } .hero { padding-top:56px; } .win { transform:none; } .win .body { grid-template-columns:1fr; } .side { display:none; }
+    .summary { grid-template-columns:1fr; } .summary > div + div { border-left:0; border-top:1px solid var(--line); } .privacy { grid-template-columns:1fr; }
   }
+  @media (max-width:430px) { .brand span { display:none; } }
   .rv { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; } .rv.in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .rv { opacity:1; transform:none; transition:none; } .card:hover { transform:none; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#features">К содержимому</a>
 <div class="glow" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img class="logo" src="icon-64.png" alt="">Ставка</a>
+    <a class="brand" href="#top"><img class="logo" src="icon-64.png" alt=""><span>Ставка</span></a>
     <div class="links">
       <a href="#features">Возможности</a>
       <a href="#privacy">Конфиденциальность</a>
-      <a href="help/index.html">Справка</a>
+      <a class="keep" href="help/index.html">Справка</a>
       <span class="themes" role="group" aria-label="Оформление"></span>
       <a class="pill" href="#download">Скачать</a>
     </div>
@@ -143,19 +160,13 @@
       <div class="body">
         <div class="side"><div class="on">Главное</div><div>Ставки</div><div>Портфель</div><div>Выплаты</div><div>Анализ</div><div>История</div></div>
         <div class="main">
-          <div class="kpis">
-            <div class="kpi"><small>В продуктах</small><b>1 250 000 ₽</b><small>6 продуктов в 4 банках</small></div>
-            <div class="kpi"><small>Приносят в месяц</small><b class="g">~14 800 ₽</b><small>без налога</small></div>
-            <div class="kpi"><small>Ближайшая выплата</small><b>15 дек.</b><small>~3 100 ₽</small></div>
+          <div class="summary">
+            <div><small>В продуктах</small><b>1 250 000 ₽</b><small class="n">6 продуктов в 4 банках</small></div>
+            <div><small>Доход в месяц</small><b class="g">~14 800 ₽</b><small class="n">за последние 30 дней начислено 11 900 ₽</small></div>
+            <div><small>Ближайшее</small><span class="ev"><i></i>15 дек. · выплата ~3 100 ₽</span><span class="ev"><i class="w"></i>02.01 · закончится вклад</span></div>
           </div>
-          <table class="mock">
-            <tr><th>Банк</th><th class="hide-s">Продукт</th><th>Ставка</th><th>Срок</th><th>Доход за срок</th></tr>
-            <tr><td>Банк «Север»</td><td class="hide-s">Накопительный +<span class="tag">акция</span></td><td>16,50 %</td><td>365 дн.</td><td>~82 500 ₽</td></tr>
-            <tr><td>Банк «Волга»</td><td class="hide-s">Доходный</td><td>15,90 %</td><td>181 дн.</td><td>~39 400 ₽</td></tr>
-            <tr><td>Банк «Урал»</td><td class="hide-s">Сезонный</td><td>15,20 %</td><td>91 дн.</td><td>~18 900 ₽</td></tr>
-            <tr><td>Банк «Алтай»</td><td class="hide-s">Классический</td><td>14,75 %</td><td>366 дн.</td><td>~73 700 ₽</td></tr>
-            <tr><td>Банк «Волга»</td><td class="hide-s">Накопительный счёт<span class="tag">счёт</span></td><td>14,00 %</td><td>без срока</td><td>~1 150 ₽ в мес.</td></tr>
-          </table>
+          <div class="strip">⚠ Сверх страхового лимита в банке «Север»: ~120 000 ₽ <span>Понимаю риск, скрыть</span></div>
+          <div class="chart"><h4>Динамика вложений и дохода</h4><div class="bars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:80%"></i><i class="f" style="height:70%"></i><i class="f" style="height:66%"></i><i class="f" style="height:60%"></i><i class="f" style="height:52%"></i><i class="f" style="height:46%"></i><i class="f" style="height:40%"></i></div></div>
         </div>
       </div>
     </div>

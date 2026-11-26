@@ -17,8 +17,12 @@
   nav .bar { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:24px; height:60px; padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px)); }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; text-decoration:none; }
   .brand img { width:28px; height:28px; border-radius:8px; display:block; }
-  nav .links { margin-left:auto; display:flex; align-items:center; gap:20px; font-size:.95rem; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; }
   nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--fg); }
+  nav .links a.pill { display:inline-flex; align-items:center; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; } nav .links a.pill:hover { background:var(--pill-hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { nav .bar { gap:12px; } nav .links { gap:12px; } nav .links a.pill { padding:8px 14px; } nav .links a:not(.pill):not(.keep) { display:none; } }
+  @media (max-width:430px) { .brand span { display:none; } }
   main { max-width:760px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)) 56px; }
   h1 { font-size:2rem; margin:0 0 14px; letter-spacing:-.025em; text-wrap:balance; }
   h2 { font-size:1.2rem; margin:28px 0 8px; letter-spacing:-.015em; }
@@ -36,7 +40,7 @@
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="">Ставка</a><div class="links"><a href="index.html">Справка</a><a href="../index.html#download">Скачать</a><span class="themes" role="group" aria-label="Оформление"></span></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
 <main>
 <p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
 <h1>Как не потерять свои данные</h1>
@@ -44,11 +48,16 @@
 <h2>Что получите</h2>
 <p>Свежая копия данных, из которой можно всё восстановить.</p>
 <h2>Шаги: сделать копию</h2>
-<ol><li>Откройте <strong>⚙</strong> и найдите раздел <strong>«Мои данные»</strong>.</li><li>Нажмите <strong>«Сохранить копию в файл…»</strong> — выберите, куда положить файл. Это разовая копия, например перед переездом.</li><li>Чтобы копии делались сами, выберите частоту в строке <strong>«Автокопия»</strong> и при желании <strong>«Выбрать папку…»</strong>; хранятся 14 последних копий. Посмотреть их — <strong>«Открыть папку с копиями»</strong>.</li><li>Раз в какое-то время скопируйте папку с копиями на внешний диск или в облако — копия на том же компьютере не спасёт от поломки самого компьютера. Для облака включите шифрование (см. «Как зашифровать автокопии»).</li></ol>
+<ol><li>Откройте <strong>⚙</strong> и найдите раздел <strong>«Мои данные»</strong>.</li><li>Нажмите <strong>«Сохранить копию в файл…»</strong> — выберите, куда положить файл. Это разовая копия, например перед переездом.</li><li>Чтобы копии делались сами, выберите частоту в строке <strong>«Автокопия»</strong> и при желании <strong>«Выбрать папку…»</strong>; хранятся 30 последних копий. Посмотреть их — <strong>«Открыть папку с копиями»</strong>.</li><li>Раз в какое-то время скопируйте папку с копиями на внешний диск или в облако — копия на том же компьютере не спасёт от поломки самого компьютера. Для облака включите шифрование (см. «Как зашифровать автокопии»).</li></ol>
 <h2>Шаги: восстановить данные из копии</h2>
 <ol><li>Откройте <strong>⚙ → «Мои данные»</strong> и нажмите <strong>«Восстановить из файла…»</strong>.</li><li>Выберите файл копии. Если он зашифрован, введите <strong>«Пароль от файла»</strong> и нажмите <strong>«Расшифровать»</strong>.</li><li>Программа покажет, что в файле («В файле …: …»), и оценку, можно ли им пользоваться. Хотите только проверить файл, ничего не меняя, — <strong>«Проверить файл копии…»</strong>.</li><li>Нажмите <strong>«Заменить мои данные»</strong>. Перед заменой программа сама сохранит копию текущих данных в папку копий и назовёт файл: если что-то пойдёт не так, вернуться можно к ней.</li><li>Программа перезапустится: продукты и настройки будут из копии. Ставки банков в копию не входят — они соберутся заново.</li></ol>
 <h2>Если не так</h2>
 <table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Копий нет</td><td>Автокопия выключена</td><td>Выберите частоту в строке «Автокопия»</td></tr><tr><td>Файл копии не открывается</td><td>Файл повреждён или это не копия «Ставки»</td><td>Нажмите «Проверить файл копии…», попробуйте другой файл из папки копий</td></tr><tr><td>Просит «Пароль от файла»</td><td>Копия зашифрована</td><td>Введите пароль, которым файл был зашифрован; без него открыть копию нельзя</td></tr></tbody></table>
+<h2>Окно «Резервная копия»</h2>
+<p>Три главных действия — одним блоком: <strong>сохранить копию в файл</strong>, <strong>восстановить из файла</strong>, <strong>проверить файл копии</strong> (ничего не заменяя). Ниже — перенос на другой компьютер зашифрованным файлом. Ставки банков в копию не входят: программа загрузит их заново.</p>
+<p>Вверху окна «Резервная копия» написано, когда была последняя автоматическая копия; если их ещё не было — об этом сказано прямо.</p>
+<p>Ниже — <strong>последние копии</strong> (дата, размер, замок у зашифрованных) и кнопка «Открыть папку с копиями».</p>
+<p>Окно «Расписание обновления» и «Резервная копия» (с 1.849.0) открываются с значком в круге; пункты и поведение прежние.</p>
 </main>
 </body>
 </html>

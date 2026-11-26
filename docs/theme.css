@@ -38,9 +38,9 @@
   --privacy-bg:linear-gradient(135deg,rgba(15,154,118,.08),rgba(224,54,139,.09)); --dl-bg:radial-gradient(600px 300px at 50% 0, rgba(224,54,139,.14), transparent 70%); --code-bg:rgba(224,54,139,.08);
 }
 
-/* Переключатель темы: три кружка в шапке (создаёт theme.js внутри любого элемента с классом .themes). */
-.themes { display:flex; align-items:center; gap:8px; }
-.themes .sw { width:20px; height:20px; border-radius:50%; border:2px solid var(--line-hover); padding:0; cursor:pointer; transition:transform .15s, border-color .15s; }
+/* Переключатель темы: три кружка в шапке (создаёт theme.js внутри любого элемента с классом .themes). Кружки стоят в общей «таблетке» и центрируются по линии ссылок шапки. */
+.themes { display:inline-flex; align-items:center; gap:8px; padding:5px 8px; border:1px solid var(--line); border-radius:999px; background:var(--surface); line-height:0; }
+.themes .sw { width:18px; height:18px; flex:none; border-radius:50%; border:2px solid var(--line-hover); padding:0; cursor:pointer; transition:transform .15s, border-color .15s; }
 .themes .sw:hover { transform:scale(1.15); }
 .themes .sw[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 .themes .sw-dark { background:linear-gradient(135deg,#0b0f18 50%,#4f8cff 50%); }

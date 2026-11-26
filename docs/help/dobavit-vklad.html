@@ -17,8 +17,12 @@
   nav .bar { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:24px; height:60px; padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px)); }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; text-decoration:none; }
   .brand img { width:28px; height:28px; border-radius:8px; display:block; }
-  nav .links { margin-left:auto; display:flex; align-items:center; gap:20px; font-size:.95rem; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; }
   nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--fg); }
+  nav .links a.pill { display:inline-flex; align-items:center; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; } nav .links a.pill:hover { background:var(--pill-hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { nav .bar { gap:12px; } nav .links { gap:12px; } nav .links a.pill { padding:8px 14px; } nav .links a:not(.pill):not(.keep) { display:none; } }
+  @media (max-width:430px) { .brand span { display:none; } }
   main { max-width:760px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)) 56px; }
   h1 { font-size:2rem; margin:0 0 14px; letter-spacing:-.025em; text-wrap:balance; }
   h2 { font-size:1.2rem; margin:28px 0 8px; letter-spacing:-.015em; }
@@ -36,7 +40,7 @@
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="">Ставка</a><div class="links"><a href="index.html">Справка</a><a href="../index.html#download">Скачать</a><span class="themes" role="group" aria-label="Оформление"></span></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
 <main>
 <p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
 <h1>Как добавить вклад или счёт в «Портфель»</h1>
@@ -44,10 +48,17 @@
 <h2>Что получите</h2>
 <p>Продукт в «Портфеле», расчёт дохода по дням и напоминания о выплатах и сроках.</p>
 <h2>Шаги</h2>
-<ol><li>Откройте <strong>«Портфель»</strong> и нажмите <strong>«Добавить»</strong> (или Ctrl+N).</li><li>В окне <strong>«Новый продукт»</strong>, шаг <strong>«Какой вклад?»</strong>, начните вводить банк и срок, например «альфа год», и выберите предложение из списка. Нужного нет — ссылка <strong>«Нет в списке? Ввести вручную»</strong> откроет полную форму.</li><li>На шаге <strong>«Сумма»</strong> укажите <strong>«Сколько положили»</strong> и <strong>«Когда открыли»</strong>. Карточка <strong>«Что вы получите»</strong> пересчитывается по мере ввода: доход в месяц, в год и до окончания (оценка без капитализации) и отметка о страховке АСВ.</li><li>Нажмите добавление. На шаге <strong>«Готово»</strong> можно сразу <strong>«Добавить ещё»</strong>.</li><li>Хотите сначала посмотреть, как всё работает, — на приветственном экране есть <strong>«Попробовать на примере»</strong>.</li></ol>
+<ol><li>Откройте <strong>«Портфель»</strong> и нажмите <strong>«Добавить»</strong> (или Ctrl+N).</li><li>В окне <strong>«Новый продукт»</strong> напишите продукт одной строкой в любом порядке: банк, сумма, ставка, срок — например «Альфа 250 000 14% год». Под строкой пилюлями видно, что программа поняла (банк, сумма, ставка, срок); не хватает чего-то — допишите. Нужны другие поля (выплата процентов, пополнение, заметки) — ссылка <strong>«Заполнить по полям…»</strong> слева внизу откроет полную форму.</li><li>На шаге <strong>«Сумма»</strong> укажите <strong>«Сколько положили»</strong> и <strong>«Когда открыли»</strong>. Карточка <strong>«Что вы получите»</strong> пересчитывается по мере ввода: доход в месяц, в год и до окончания (оценка без капитализации) и отметка о страховке АСВ.</li><li>Нажмите <strong>«Добавить»</strong> (или Enter). Чтобы сразу ввести следующий продукт, нажмите Ctrl+Enter — окно останется открытым.</li><li>Хотите сначала посмотреть, как всё работает, — на приветственном экране есть <strong>«Попробовать на примере»</strong>.</li></ol>
+<p>В форме рядом с суммой есть выбор <strong>валюты</strong>: по умолчанию валюта вашей страны, но можно завести вклад в долларах, евро и других валютах. Такой вклад считается и показывается в своей валюте, а общие итоги, страховка АСВ и налог пересчитываются по курсу центробанка. Продукт, выбранный из каталога «Ставки», создаётся в валюте предложения.</p>
 <p>В полной форме (ручной ввод) дополнительно задаются <strong>«Выплата процентов»</strong> и <strong>«После окончания»</strong> или день выплаты процентов — по умолчанию программа подставляет обычай банка.</p>
 <h2>Если не так</h2>
 <table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Не знаете, с чего начать</td><td>Портфель пуст</td><td>На приветственном экране нажмите «Попробовать на примере» — программа покажет всё на учебных данных</td></tr><tr><td>«В собранных ставках такого нет»</td><td>Предложения ещё не загрузились или банк написан иначе</td><td>Проверьте написание или нажмите «Нет в списке? Ввести вручную»</td></tr></tbody></table>
+<p><strong>Правый щелчок по продукту</strong> в «Портфеле» открывает меню с банком и ставкой в шапке: «Изменить», «Карточка банка», «Метка», «Напомнить», «Показать только», «Копировать».</p>
+<h2>Как устроена форма</h2>
+<p>Поля сгруппированы в три блока: <strong>Что и где</strong> (тип, банк, продукт), <strong>Сколько</strong> (сумма и ставка) и <strong>Когда</strong> (начало и окончание). Справа считается доход «Что вы получите» по мере ввода; остальное (выплата процентов, после окончания, заметки) — в свёрнутом «Подробнее».</p>
+<p>В блоке «Когда» даты начала и окончания стоят на одной линии; способ задать окончание («Дата» или «Срок») переключается справа от подписи «Окончание».</p>
+<p>Окна «Пополнить» и «Снять» (с 1.849.0) показывают продукт и его сумму в шапке со знаком «+» или «−».</p>
+<p>Теги и отметки банков в «Портфеле» работают как раньше (с 1.850.0 убраны три неиспользуемых обработчика, пункты меню те же).</p>
 </main>
 </body>
 </html>

@@ -17,8 +17,12 @@
   nav .bar { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:24px; height:60px; padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px)); }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; text-decoration:none; }
   .brand img { width:28px; height:28px; border-radius:8px; display:block; }
-  nav .links { margin-left:auto; display:flex; align-items:center; gap:20px; font-size:.95rem; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; }
   nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--fg); }
+  nav .links a.pill { display:inline-flex; align-items:center; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; } nav .links a.pill:hover { background:var(--pill-hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { nav .bar { gap:12px; } nav .links { gap:12px; } nav .links a.pill { padding:8px 14px; } nav .links a:not(.pill):not(.keep) { display:none; } }
+  @media (max-width:430px) { .brand span { display:none; } }
   main { max-width:760px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)) 56px; }
   h1 { font-size:2rem; margin:0 0 14px; letter-spacing:-.025em; text-wrap:balance; }
   h2 { font-size:1.2rem; margin:28px 0 8px; letter-spacing:-.015em; }
@@ -36,7 +40,7 @@
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="">Ставка</a><div class="links"><a href="index.html">Справка</a><a href="../index.html#download">Скачать</a><span class="themes" role="group" aria-label="Оформление"></span></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
 <main>
 <p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
 <h1>Как отправить отчёт разработчику</h1>
@@ -47,6 +51,11 @@
 <ol><li>Нажмите значок шестерёнки → <strong>«Справка»</strong> → <strong>«Отчёт для разработчика…»</strong>.</li><li>Откройте раскрывающийся список «что попадёт и чего нет» — там перечислено, что войдёт в отчёт; перед отправкой отчёт можно посмотреть.</li><li>В поле подписи напишите, как к вам обращаться, и коротко — что не так.</li><li>Нажмите <strong>«Создать отчёт»</strong>: программа соберёт один файл и подготовит письмо разработчику. Если программа в прошлый раз закрылась с ошибкой, она сама предложит отчёт при следующем запуске — согласиться или отказаться можно.</li></ol>
 <h2>Если не так</h2>
 <table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Не уверены, что в отчёте</td><td>Состав виден до отправки</td><td>Откройте список «что попадёт и чего нет»; без вашей кнопки ничего не уходит</td></tr></tbody></table>
+<h2>Быстрый способ связаться</h2>
+<p>Если отчёт не нужен, а хочется просто задать вопрос: ⚙ → «Справка» → «О программе» → <strong>«Написать разработчику»</strong>. Там же — <strong>«Номер установки»</strong> (его можно скопировать значком справа и назвать в письме) и <strong>«Скопировать сведения для поддержки»</strong>: версия программы, система и номер установки одним сообщением.</p>
+<h2>Что в окне</h2>
+<p>Сверху — короткое объяснение, зачем нужен файл. Ниже — строки с переключателями: что именно попадёт в отчёт (система, сеть, настройки, источники ставок, журналы, отмеченные неверные ставки, снимок окна с точками вместо сумм). «Система и программа» нельзя выключить: без версии программы отчёт бесполезен. Внизу — три плитки «Плохо / Нормально / Хорошо» и поле «Что улучшить?» (до 1000 знаков).</p>
+<p>Окно «Связь с вами» (⚙ → «Справка») с 1.846.0 открывается со значком письма; поля и кнопки те же.</p>
 </main>
 </body>
 </html>

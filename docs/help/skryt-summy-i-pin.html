@@ -17,8 +17,12 @@
   nav .bar { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:24px; height:60px; padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px)); }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; text-decoration:none; }
   .brand img { width:28px; height:28px; border-radius:8px; display:block; }
-  nav .links { margin-left:auto; display:flex; align-items:center; gap:20px; font-size:.95rem; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; }
   nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--fg); }
+  nav .links a.pill { display:inline-flex; align-items:center; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; } nav .links a.pill:hover { background:var(--pill-hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { nav .bar { gap:12px; } nav .links { gap:12px; } nav .links a.pill { padding:8px 14px; } nav .links a:not(.pill):not(.keep) { display:none; } }
+  @media (max-width:430px) { .brand span { display:none; } }
   main { max-width:760px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)) 56px; }
   h1 { font-size:2rem; margin:0 0 14px; letter-spacing:-.025em; text-wrap:balance; }
   h2 { font-size:1.2rem; margin:28px 0 8px; letter-spacing:-.015em; }
@@ -36,7 +40,7 @@
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="">Ставка</a><div class="links"><a href="index.html">Справка</a><a href="../index.html#download">Скачать</a><span class="themes" role="group" aria-label="Оформление"></span></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
 <main>
 <p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
 <h1>Как скрыть суммы и поставить ПИН-код</h1>
@@ -44,12 +48,21 @@
 <h2>Что получите</h2>
 <p>Суммы денег на экране скрыты по щелчку, а при запуске программа просит ПИН-код.</p>
 <h2>Шаги</h2>
-<ol><li>Чтобы скрыть суммы: нажмите на <strong>глаз</strong> рядом с колокольчиком, <strong>Ctrl+H</strong> либо включите <strong>⚙ → «Вид» → «Скрывать суммы»</strong>.</li><li>Чтобы поставить замок: <strong>⚙ → «Защита данных» → «ПИН-код при запуске»</strong>, придумайте код (4–12 цифр).</li><li>Если окно спрятано в трей, пункт <strong>«Спрашивать ПИН при возврате из трея»</strong> решает, как часто код спрашивают снова (по умолчанию — всегда).</li></ol>
+<ol><li>Чтобы скрыть суммы: нажмите на <strong>глаз</strong> рядом с колокольчиком, <strong>Ctrl+H</strong> либо включите <strong>⚙ → «Скрывать суммы»</strong> (переключатель прямо на списке, он же — на странице «Защита»).</li><li>Чтобы поставить замок: <strong>⚙ → «Защита» → «ПИН-код при запуске»</strong>, придумайте код (4–12 цифр). В настройках нажмите нужный раздел в списке; стрелка «←» или <strong>Esc</strong> возвращает к списку; настройку проще найти поиском сверху (например, «ПИН»).</li><li>Если окно спрятано в трей, пункт <strong>«Спрашивать ПИН при возврате из трея»</strong> решает, как часто код спрашивают снова (по умолчанию — всегда).</li></ol>
 <p>Пока ПИН не введён, суммы закрыты и в окне, и в меню значка у часов, и в уведомлениях Windows.</p>
 <h2>Важно</h2>
 <p>ПИН-код — замок на экран, а не шифрование файлов программы на диске. Копии данных можно зашифровать отдельно: <a href="shifrovat-avtokopii.html">как зашифровать автокопии</a>. Забыли ПИН: закройте программу и удалите файл <code>ui-settings.json</code> (⚙ → «Данные» → «Открыть папку», подпапка <code>state</code>), продукты останутся.</p>
 <h2>Если не так</h2>
 <table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Какое-то число денег не скрылось</td><td>Скрытие охватывает основные экраны, но не каждое поле</td><td>Сообщите через «Отчёт для разработчика» — поправим</td></tr></tbody></table>
+<h2>Все горячие клавиши в одном окне</h2>
+<p>Окно открывается по <strong>F1</strong> или знаку <strong>?</strong> (если вы не печатаете в поле): там и «Скрыть суммы» (<strong>Ctrl+H</strong>), и остальные сочетания. Вверху — поиск: введите слово («суммы», «Ctrl») — останутся подходящие строки. Каждая клавиша нарисована отдельной пилюлей.</p>
+<h2>Быстрые строки в «Настройках»</h2>
+<p>На главном списке «Настроек» два быстрых пункта: <strong>«Масштаб интерфейса»</strong> (ползунок) и <strong>«Скрывать суммы»</strong> (переключатель). Это те же настройки, что на страницах «Оформление» и «Защита»; значение меняется в обоих местах сразу.</p>
+<p>Поиск и команды — <strong>Ctrl+K</strong>: пишите «новый вклад», название банка или «расписание»; справа в строке — раздел или клавиша.</p>
+<p>Окна ввода и установки ПИН (с 1.846.0) показывают замок в круге над полями; сами правила ПИН не изменились.</p>
+<p>Окно выбора страны при первом запуске (с 1.847.0) открывается с глобусом над списком стран; набор стран и порядок прежние.</p>
+<p>Окно ПИН при запуске (с 1.849.0) показывает путь к файлу настроек коротко (%LocalAppData%\StavkaData\...).</p>
+<p>Окно «Заметка» и «Напоминание о пополнении» (с 1.851.0) собраны общим рядом кнопок; порядок кнопок прежний, главная — справа.</p>
 </main>
 </body>
 </html>
