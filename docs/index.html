@@ -29,7 +29,7 @@
 <style>
   :root { --radius:20px; } /* Цвета — в theme.css (тёмная, светлая, розовая темы). */
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
+  html { scroll-behavior:smooth; scrollbar-gutter:stable; }
   body {
     margin:0; background:var(--bg); color:var(--fg);
     font:17px/1.6 "SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; -webkit-font-smoothing:antialiased;
@@ -62,6 +62,29 @@
   .product-gallery a { display:grid; gap:8px; align-content:start; color:inherit; text-decoration:none; }
   .product-gallery a:hover strong { text-decoration:underline; }
   .product-gallery span { color:var(--muted); }
+  /* просмотр снимка */
+  .product-demo a { display:block; }
+  [data-demo-image][aria-haspopup] { cursor:zoom-in; }
+  html.demo-viewer-open { overflow:hidden; }
+  .demo-viewer:not([open]) { display:none; }
+  .demo-viewer {
+    width:max-content; max-width:calc(100% - 24px); max-height:calc(100% - 24px);
+    padding:0; border:1px solid var(--line); border-radius:14px;
+    background:var(--surface2); color:var(--fg);
+  }
+  .demo-viewer::backdrop { background:rgba(0,0,0,.78); }
+  .demo-viewer-panel { padding:8px; }
+  .demo-viewer form { display:flex; justify-content:end; margin:0 0 8px; }
+  .demo-viewer button {
+    min-height:44px; padding:6px 14px; border:1px solid var(--line); border-radius:8px;
+    font:inherit; color:var(--fg); background:var(--surface); cursor:pointer;
+  }
+  .demo-viewer button:hover { background:var(--bg); }
+  .demo-viewer img {
+    display:block; max-width:100%; height:auto;
+    max-height:calc(100vh - 96px); max-height:calc(100dvh - 96px);
+    object-fit:contain;
+  }
   .release-digest { overflow-wrap:anywhere; }
   @media (max-width:680px) { .product-gallery { grid-template-columns:1fr; } }
   .hero { padding-block:84px 40px; text-align:center; }
@@ -145,7 +168,7 @@
   <p class="meta" id="platform-note">Для установки права администратора не нужны<span data-release-version-line hidden> · версия <b data-release-version></b></span></p>
 
   <figure class="product-demo">
-    <a href="screens/overview.png"><img src="screens/overview.png" width="1920" height="1080"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/overview.png"><img src="screens/overview.png" width="1920" height="1080"
       alt="Главный экран Ставки с графиком дохода по вкладам и ближайшими выплатами" fetchpriority="high"></a>
     <figcaption>Интерфейс «Ставки» на демонстрационных данных</figcaption>
   </figure>
@@ -155,28 +178,28 @@
   <h2 class="sec-title">Посмотрите «Ставку» в работе</h2>
   <p class="sec-lead">Все экраны на демонстрационных данных. Нажмите на снимок, чтобы рассмотреть его целиком.</p>
   <div class="product-gallery">
-    <a href="screens/overview.png"><img src="screens/overview.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/overview.png"><img src="screens/overview.png" width="1920" height="1080" loading="lazy"
       alt="Главное с графиком дохода и ближайшими событиями портфеля"><strong>Главное</strong>
       <span>Общий баланс, ожидаемый доход и ближайшие выплаты.</span></a>
-    <a href="screens/rates.png"><img src="screens/rates.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/rates.png"><img src="screens/rates.png" width="1920" height="1080" loading="lazy"
       alt="Ставки по вкладам с фильтрами по сумме, сроку и условиям"><strong>Ставки по вкладам</strong>
       <span>Подберите предложения на вашу сумму и срок.</span></a>
-    <a href="screens/accounts.png"><img src="screens/accounts.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/accounts.png"><img src="screens/accounts.png" width="1920" height="1080" loading="lazy"
       alt="Карточки накопительных счетов со ставками и расчётом дохода"><strong>Накопительные счета</strong>
       <span>Сравните ставки, доход и условия пополнения и снятия.</span></a>
-    <a href="screens/compare.png"><img src="screens/compare.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/compare.png"><img src="screens/compare.png" width="1920" height="1080" loading="lazy"
       alt="Три банковских предложения с расчётом дохода на одинаковую сумму"><strong>Сравнение предложений</strong>
       <span>Сопоставьте доход, сроки и условия в одной таблице.</span></a>
-    <a href="screens/portfolio.png"><img src="screens/portfolio.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/portfolio.png"><img src="screens/portfolio.png" width="1920" height="1080" loading="lazy"
       alt="Портфель со списком продуктов, выплатами и карточкой вклада"><strong>Портфель</strong>
       <span>Вклады и счета, их доходность и даты окончания в одном месте.</span></a>
-    <a href="screens/payouts.png"><img src="screens/payouts.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/payouts.png"><img src="screens/payouts.png" width="1920" height="1080" loading="lazy"
       alt="Журнал подтверждённых выплат с суммами по месяцам"><strong>Выплаты</strong>
       <span>Сверяйте полученные проценты и смотрите, когда придёт следующая выплата.</span></a>
-    <a href="screens/analysis.png"><img src="screens/analysis.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/analysis.png"><img src="screens/analysis.png" width="1920" height="1080" loading="lazy"
       alt="Анализ с лимитами страхования по банкам и графиком окончания вкладов"><strong>Анализ · Сохранность и сроки</strong>
       <span>Проверьте лимиты страхования и посмотрите, когда заканчиваются вклады.</span></a>
-    <a href="screens/history.png"><img src="screens/history.png" width="1920" height="1080" loading="lazy"
+    <a data-demo-image target="_blank" rel="noopener" href="screens/history.png"><img src="screens/history.png" width="1920" height="1080" loading="lazy"
       alt="История ставок с графиками диапазона ставок вкладов и накопительных счетов"><strong>История ставок</strong>
       <span>Проследите, как менялись лучшие, средние и минимальные ставки.</span></a>
   </div>
@@ -260,7 +283,51 @@
   <p>Программа носит справочный характер и не является финансовой консультацией. Ставки собираются с публичных сайтов банков; точные условия уточняйте в банке.</p>
 </footer>
 
+<dialog class="demo-viewer" id="demo-viewer" aria-label="Просмотр снимка">
+  <div class="demo-viewer-panel">
+    <form method="dialog"><button autofocus>Закрыть</button></form>
+    <img alt="">
+  </div>
+</dialog>
+
 <script>
+  // Обычный щелчок открывает просмотр на странице. Ссылка доступна с модификаторами и без поддержки диалога.
+  (function () {
+    var viewer = document.getElementById('demo-viewer');
+    if (typeof viewer.showModal !== 'function') { return; }
+
+    var image = viewer.querySelector('img');
+    var opener;
+    var left, top;
+    var pressedBackdrop = false;
+    document.querySelectorAll('[data-demo-image]').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || viewer.open) { return; }
+        opener = link;
+        left = window.scrollX;
+        top = window.scrollY;
+        image.alt = link.querySelector('img').alt;
+        image.src = link.href;
+        document.documentElement.classList.add('demo-viewer-open');
+        viewer.showModal();
+        event.preventDefault();
+      });
+    });
+
+    // Перетаскивание со снимка на фон не должно закрывать окно.
+    viewer.addEventListener('pointerdown', function (event) { pressedBackdrop = event.target === viewer; });
+    viewer.addEventListener('click', function (event) {
+      if (pressedBackdrop && event.target === viewer) { viewer.close(); }
+      pressedBackdrop = false;
+    });
+    viewer.addEventListener('close', function () {
+      document.documentElement.classList.remove('demo-viewer-open');
+      image.removeAttribute('src');
+      opener.focus({ preventScroll: true });
+      window.scrollTo({ left: left, top: top, behavior: 'instant' });
+    });
+  })();
   // Новая платформа — новая строка здесь: имя, как узнать по браузеру, адрес файла (null — пока нет), подпись под кнопкой.
   var PLATFORMS = [
     { name: 'Windows', test: /Windows/i, url: 'https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe', label: 'Скачать для Windows' },
