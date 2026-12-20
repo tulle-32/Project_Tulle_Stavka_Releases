@@ -176,14 +176,15 @@
   .example { display:grid; grid-template-columns:1fr 1fr; gap:clamp(22px,5vw,60px); align-items:center; margin-top:32px; padding:clamp(20px,4vw,44px); background:var(--privacy-bg); border:1px solid var(--line); border-radius:24px; }
   .example h3 { margin:8px 0; font-size:clamp(1.5rem,3vw,2rem); line-height:1.15; }
   .example output { display:block; font-size:clamp(1.7rem,4vw,2.25rem); font-weight:700; font-variant-numeric:tabular-nums; }
-  .example small,.example label { color:var(--muted); }
+  .example small,.example label,.example .limits { color:var(--muted); }
+  .example .limits { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; font-size:.83rem; }
   .example input { display:block; width:100%; height:42px; margin:0; accent-color:var(--accent); cursor:pointer; }
   .example .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:baseline; margin:8px 0; }
   .example .row b { font-variant-numeric:tabular-nums; }
   .example .gain { padding-top:14px; margin-top:18px; border-top:1px solid var(--line); color:var(--ok); font-size:1.3rem; font-weight:700; }
   .example .track { height:7px; border-radius:8px; background:var(--surface2); }
   .track i { display:block; height:100%; border-radius:inherit; background:var(--accent); }
-  .track i.higher { background:var(--ok); }
+  .example .track i.higher { width:100%; background:var(--ok); }
   .privacy p strong { color:var(--fg); display:block; }
   #download details a { overflow-wrap:anywhere; }
   @media(max-width:740px){.example{grid-template-columns:1fr}.example .gain{font-size:1.1rem}}
@@ -275,18 +276,24 @@
   <div class="example" id="interest-example">
     <div>
       <span class="kicker">Пример на год</span>
-      <h3>Что даёт разница в один процентный пункт?</h3>
-      <label for="principal">Выберите сумму вклада</label>
-      <output id="principal-value" for="principal">500 000 ₽</output>
-      <input id="principal" type="range" min="100000" max="2000000" step="50000" value="500000">
+      <h3>Сколько принесёт вклад за год?</h3>
+      <label for="principal">Сумма вклада</label>
+      <output id="principal-value" for="principal" aria-live="off">500 000 ₽</output>
+      <div id="principal-control" hidden>
+        <input id="principal" type="range" min="100000" max="1400000" step="50000" value="500000">
+        <div class="limits" aria-hidden="true"><span>100 000 ₽</span><span>1 400 000 ₽</span></div>
+      </div>
       <small>Ставки условные. Расчёт за год без налога, пополнений и капитализации.</small>
     </div>
     <div>
-      <div class="row">При 12 % годовых <b id="interest-low">60 000 ₽</b></div>
-      <div class="track"><i style="width:92.31%"></i></div>
-      <div class="row">При 13 % годовых <b id="interest-high">65 000 ₽</b></div>
-      <div class="track"><i class="higher"></i></div>
-      <div class="row gain" aria-live="polite" aria-atomic="true">Разница за год <b id="interest-gap">+5 000 ₽</b></div>
+      <!-- Ширина полос показывает долю дохода при 15 % для той же суммы. -->
+      <div class="row">При 10 % годовых <b id="interest-low">50 000 ₽</b></div>
+      <div class="track" aria-hidden="true"><i style="width:66.67%"></i></div>
+      <div class="row">При 12,5 % годовых <b id="interest-mid">62 500 ₽</b></div>
+      <div class="track" aria-hidden="true"><i style="width:83.33%"></i></div>
+      <div class="row">При 15 % годовых <b id="interest-high">75 000 ₽</b></div>
+      <div class="track" aria-hidden="true"><i class="higher"></i></div>
+      <div class="row gain" aria-live="polite" aria-atomic="true">При 15 % вместо 10 % <b id="interest-gap">+25 000 ₽</b></div>
     </div>
   </div>
   <div class="grid">
@@ -519,12 +526,14 @@
       const formatted = rubles.format(sum);
       document.getElementById('principal-value').value = formatted;
       amount.setAttribute('aria-valuetext', formatted);
-      document.getElementById('interest-low').textContent = rubles.format(sum * 12 / 100);
-      document.getElementById('interest-high').textContent = rubles.format(sum * 13 / 100);
-      document.getElementById('interest-gap').textContent = '+' + rubles.format(sum / 100);
+      document.getElementById('interest-low').textContent = rubles.format(sum * 0.1);
+      document.getElementById('interest-mid').textContent = rubles.format(sum * 0.125);
+      document.getElementById('interest-high').textContent = rubles.format(sum * 0.15);
+      document.getElementById('interest-gap').textContent = '+' + rubles.format(sum * 0.05);
     }
     amount.addEventListener('input', calculate);
     calculate();
+    document.getElementById('principal-control').hidden = false;
   })();
 </script>
 </body>
