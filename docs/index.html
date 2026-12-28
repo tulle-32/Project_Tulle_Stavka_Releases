@@ -19,11 +19,8 @@
 <meta name="description" content="Ставка: ставки по вкладам и накопительным счетам банков, ваш портфель, анализ «куда переложить деньги» и расчёт дохода после налога. Ваши данные остаются на вашем компьютере. Программа для Windows.">
 <!--
   Статическая страница скачивания для GitHub Pages. Снимки и оформление лежат рядом, метаданные выпуска загружаются через API GitHub.
-  ВИД. Три темы (тёмная по умолчанию, светлая, розовая; палитра в theme.css), «премиальный» вид: большая типографика, мягкое свечение, стекло, плавные появления (уважает prefers-reduced-motion). Окно программы в первом экране нарисовано
-  разметкой с ВЫМЫШЛЕННЫМИ данными («Банк „Север“…»), а не снимком: на снимках с компьютера разработчика настоящие суммы и банки, публиковать их нельзя.
-  КАК РАБОТАЕТ. Система человека определяется по браузеру: для Windows — большая кнопка на постоянный адрес последнего выпуска (releases/latest/download/StavkaApp-win-Setup.exe: имя файла
-  не меняется от выпуска к выпуску), для остальных систем — «пока нет». Номер версии и «что нового» браузер спрашивает у открытого API выпусков GitHub (не ответил — страница работает без них).
-  ПОЧЕМУ ТАК. Новая платформа — строка в массиве PLATFORMS внизу. Инструкция про окно «Windows защитила ваш компьютер» нужна, потому что установщик пока не подписан (решение 07.11.2026).
+  В шапке — три темы. На первом экране и в галерее — снимки с демонстрационными данными.
+  На Windows кнопка ведёт к Setup. Для других платформ доступно копирование ссылки на страницу.
   Где лежит исходник: основной репозиторий, scripts/release/common/releases-site/; на GitHub Pages — папка docs/ репозитория выпусков.
 -->
 <style>
@@ -102,12 +99,12 @@
   .release-digest { overflow-wrap:anywhere; }
   @media (max-width:680px) {
     .product-gallery { grid-template-columns:1fr; }
-    .product-gallery .screen-frame, .demo-viewer[data-detail] .screen-frame {
+    .product-demo .screen-frame, .product-gallery .screen-frame, .demo-viewer[data-detail] .screen-frame {
       position:relative; overflow:hidden; aspect-ratio:1.6;
       border:1px solid var(--line); border-radius:14px;
     }
     /* Один исходный снимок. Для каждого экрана указана точка, которую оставляем в центре кадра. */
-    .product-gallery .screen-frame img, .demo-viewer[data-detail] img {
+    .product-demo .screen-frame img, .product-gallery .screen-frame img, .demo-viewer[data-detail] img {
       position:absolute; top:50%; left:50%; width:var(--crop-width, 430%); max-width:none; max-height:none;
       border:0; border-radius:0; transform:translate(var(--crop-x, -34%), var(--crop-y, -38%));
     }
@@ -132,7 +129,7 @@
   .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:14px; font-weight:650; font-size:1.05rem; color:var(--btn-fg); background:var(--btn-bg); box-shadow:var(--btn-shadow); }
   .btn:hover { text-decoration:none; filter:brightness(1.08); }
   .btn.ghost { background:var(--surface2); box-shadow:none; border:1px solid var(--line); color:var(--fg); }
-  .meta { margin-top:16px; color:var(--dim); font-size:.9rem; } .meta b { color:var(--ok); font-weight:600; }
+  .meta { margin-top:16px; color:var(--muted); font-size:.9rem; } .meta b { color:var(--ok); font-weight:600; }
 
   /* разделы */
   section { padding-block:84px 0; }
@@ -170,7 +167,42 @@
     .hero .cta { margin-top:22px; }
     .summary { grid-template-columns:1fr; } .summary > div + div { border-left:0; border-top:1px solid var(--line); } .privacy { grid-template-columns:1fr; }
   }
-  @media (max-width:430px) { .brand span { display:none; } }
+  .hero .cta { align-items:center; }
+  .hero button, .copy-hash { font-family:inherit; line-height:inherit; border:none; cursor:pointer; }
+  .hero button[hidden], .hero a[hidden] { display:none; }
+  .hero-links { display:flex; gap:8px 20px; flex-wrap:wrap; justify-content:center; font-size:.95rem; }
+  .copy-result:not(:empty) { margin-top:12px; font-size:.93rem; }
+  .copy-result input { width:100%; font:inherit; color:var(--fg); background:var(--surface); padding:8px; border:1px solid var(--line); }
+  .copy-hash { display:block; padding:8px 14px; margin-top:10px; border-radius:10px; background:var(--surface2); color:var(--accent2); font-size:1rem; }
+  #news, #top { scroll-margin-top:76px; }
+  .steps { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 28px; padding-block:24px; border-block:1px solid var(--line); }
+  .steps h2 { font-size:1.2rem; }
+  @media (min-width:940px) {
+    nav .wrap { max-width:1300px; }
+    .hero { display:grid; grid-template-columns:43% 1fr; align-items:center; gap:4%; max-width:1300px; text-align:left; padding-block:52px; }
+    .hero h1 { font-size:clamp(2.6rem,4.2vw,3.7rem); margin-left:0; }
+    .hero .lead { font-size:1.13rem; }
+    .hero .cta, .hero-links { justify-content:flex-start; }
+    .hero .cta { margin-top:24px; }
+    .hero .btn { padding:14px 20px; }
+    .product-demo { margin:0; text-align:center; font-size:.9rem; }
+  }
+  @media (max-width:939px) {
+    .hero h1 { font-size:clamp(2.1rem,7vw,3rem); }
+    .hero { padding-top:26px; }
+    .hero .lead { line-height:1.42; }
+    .hero .btn { padding:12px 18px; }
+    .product-demo { margin-top:22px; }
+  }
+  @media (max-width:680px) {
+    .steps { flex-direction:column; }
+    .hero .cta .ghost { display:none; }
+    .hero .meta { margin-block:12px 6px; }
+    .hero .eyebrow { font-size:.83rem; border-radius:14px; }
+    .hero .eyebrow i { flex:none; }
+    .product-demo figcaption { font-size:.9rem; }
+    .product-demo .screen-frame { --crop-width:255%; --crop-x:-33%; --crop-y:-52%; }
+  }
   .rv { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; } .rv.in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .rv { opacity:1; transform:none; transition:none; } .card:hover { transform:none; } }
   .example { display:grid; grid-template-columns:1fr 1fr; gap:clamp(22px,5vw,60px); align-items:center; margin-top:32px; padding:clamp(20px,4vw,44px); background:var(--privacy-bg); border:1px solid var(--line); border-radius:24px; }
@@ -215,21 +247,36 @@
 </nav>
 
 <header class="hero wrap" id="top">
-  <span class="eyebrow"><i></i> Для Windows 10 и 11 · России, Беларуси, Молдовы и Казахстана</span>
-  <h1>Вклады, счета и портфель — <em>в одном окне</em></h1>
-  <p class="lead">Сравните ставки по вкладам и накопительным счетам. Следите за выплатами, оцените налог и узнайте, куда выгоднее переложить деньги. Ваш портфель хранится на компьютере.</p>
-  <div class="cta">
-    <a class="btn" id="main-button" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать для Windows</a>
-    <a class="btn ghost" href="#features">Что умеет</a>
-  </div>
-  <p class="meta" id="platform-note">Для установки права администратора не нужны<span data-release-version-line hidden> · версия <b data-release-version></b></span></p>
+  <div>
+    <span class="eyebrow"><i></i> Банки России, Беларуси, Молдовы и Казахстана</span>
+    <h1>Вклады, счета и портфель — <em>в одном окне</em></h1>
+    <p class="lead">Сравнивайте ставки банков, следите за выплатами и рассчитывайте доход после налога. Портфель хранится на вашем компьютере.</p>
+    <div class="cta">
+      <a class="btn" id="main-button" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать для Windows</a>
+      <button type="button" class="btn" id="copy-site" hidden>Скопировать ссылку для ПК</button>
+      <a class="btn ghost" href="#features">Что умеет</a>
+    </div>
+    <div class="copy-result" id="site-status" role="status"></div>
+    <p class="meta"><span id="platform-note">Windows 10 и 11 · без прав администратора</span><span data-release-version-line hidden> · версия <b data-release-version></b></span></p>
 
+    <div class="hero-links">
+      <a id="hero-news" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest">Что нового</a>
+      <a href="help/ustanovit-programmu.html">Как обновить</a>
+    </div>
+  </div>
   <figure class="product-demo">
-    <a data-demo-image target="_blank" rel="noopener" href="screens/overview.png"><img src="screens/overview.png" width="1920" height="1080"
-      alt="Главный экран Ставки с графиком дохода по вкладам и ближайшими выплатами" fetchpriority="high"></a>
-    <figcaption>Интерфейс «Ставки» на демонстрационных данных</figcaption>
+    <a data-demo-image target="_blank" rel="noopener" href="screens/overview.png"><span class="screen-frame"><img src="screens/overview.png" width="1920" height="1080"
+      alt="Главный экран Ставки с графиком дохода по вкладам и ближайшими выплатами" fetchpriority="high"></span></a>
+    <figcaption>Нажмите, чтобы открыть весь снимок</figcaption>
   </figure>
 </header>
+
+<section class="wrap steps" aria-labelledby="first-steps">
+  <h2 id="first-steps">Первые шаги</h2>
+  <a href="help/ustanovit-programmu.html">Установить программу</a>
+  <a href="help/rezervnaya-kopiya.html">Перенести портфель из копии</a>
+  <a href="help/dobavit-vklad.html#:~:text=Импорт%20из%20Excel">Добавить продукты из Excel</a>
+</section>
 
 <section id="screens" class="wrap">
   <h2 class="sec-title">Посмотрите «Ставку» в работе</h2>
@@ -339,19 +386,21 @@
     <p>Для установки на личный компьютер права администратора не нужны.</p>
   </div>
   <details>
-    <summary>Другие способы установки</summary>
+    <summary>Какой файл выбрать — Setup, MSI или Portable</summary>
     <div class="scroll"><table class="files">
       <tr><th>Система</th><th>Файл</th><th>Для кого</th></tr>
-      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe"><code>StavkaApp-win-Setup.exe</code></a></td><td>Рекомендуется всем</td></tr>
-      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win.msi"><code>StavkaApp-win.msi</code></a></td><td>Установка «для всех пользователей» (нужны права администратора)</td></tr>
-      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Portable.zip"><code>StavkaApp-win-Portable.zip</code></a></td><td>Без установки: распаковать и запустить</td></tr>
+      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe"><code>StavkaApp-win-Setup.exe</code></a></td><td>Setup для личного компьютера. Устанавливается без прав администратора.</td></tr>
+      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win.msi"><code>StavkaApp-win.msi</code></a></td><td>MSI для всех пользователей компьютера. Нужны права администратора.</td></tr>
+      <tr><td>Windows 10 / 11</td><td><a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Portable.zip"><code>StavkaApp-win-Portable.zip</code></a></td><td>Portable для запуска без установки. Распакуйте архив и запустите программу.</td></tr>
       <tr class="soon"><td>macOS, Linux, Android, iPhone и iPad</td><td colspan="2">Версий пока нет</td></tr>
     </table></div>
   </details>
   <details>
     <summary>Как проверить установщик</summary>
     <p>Загружайте файл с этой страницы или из <a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest">официального выпуска</a>. Сравните контрольную сумму SHA-256 скачанного файла с опубликованной для той же версии.</p>
-    <p class="release-digest" id="release-digest" hidden>SHA-256 установщика <code></code></p>
+    <p class="release-digest" id="release-digest" hidden>SHA-256 файла StavkaApp-win-Setup.exe · версия <b data-release-version></b>
+      <code></code><button class="copy-hash" type="button">Скопировать SHA-256</button></p>
+    <div class="copy-result" id="hash-status" role="status"></div>
     <p>Откройте PowerShell в папке со скачанным файлом и выполните <code>Get-FileHash .\StavkaApp-win-Setup.exe</code>. Если суммы не совпадают или у вас есть сомнения при предупреждении Windows, закройте окно и не запускайте файл.</p>
     <p><a href="help/ustanovit-programmu.html">Установка и первый запуск</a></p>
   </details>
@@ -406,7 +455,7 @@
       var title = link.querySelector('strong');
       viewer.setAttribute('aria-label', title ? title.textContent : 'Главный экран «Ставки»');
       viewer.dataset.screen = link.id || 'hero';
-      setDetail(true);
+      setDetail(!!link.id);
       document.documentElement.classList.add('demo-viewer-open');
       viewer.showModal();
     }
@@ -461,9 +510,31 @@
   (function () {
     var ua = navigator.userAgent || '';
     var found = PLATFORMS.filter(function (p) { return p.test.test(ua); })[0];
-    if (found && !found.url) {
-      document.getElementById('main-button').textContent = 'Версия для Windows';
-      document.getElementById('platform-note').textContent = 'Для установки понадобится компьютер с Windows 10 или 11.';
+    async function copy(value, statusId, message) {
+      var status = document.getElementById(statusId);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = message;
+      } catch (e) {
+        var field = document.createElement('input');
+        field.readOnly = true;
+        field.value = value;
+        field.setAttribute('aria-label', 'Значение для копирования');
+        status.textContent = 'Выделите и скопируйте вручную';
+        status.appendChild(field);
+        field.focus();
+        field.select();
+      }
+    }
+    if ((found && !found.url) || navigator.maxTouchPoints > 0 && /Mobile/i.test(ua)) {
+      document.getElementById('main-button').hidden = true;
+      document.getElementById('platform-note').textContent = 'Для Windows 10 и 11';
+      var share = document.getElementById('copy-site');
+      share.hidden = false;
+      share.addEventListener('click', function () {
+        copy('https://tulle-32.github.io/Project_Tulle_Stavka_Releases/', 'site-status', 'Ссылка скопирована. Отправьте её себе и откройте на компьютере.');
+      });
     }
     // Плавное появление блоков при прокрутке.
     var items = document.querySelectorAll('.rv');
@@ -486,14 +557,20 @@
             });
             var releaseLink = document.getElementById('release-news');
             releaseLink.href = 'https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/tag/' + encodeURIComponent(j.tag_name);
+            var heroNews = document.getElementById('hero-news');
+            heroNews.href = releaseLink.href;
             var setup = (j.assets || []).find(function (asset) { return asset.name === 'StavkaApp-win-Setup.exe'; });
             if (setup && /^sha256:[0-9a-f]{64}$/i.test(setup.digest || '')) {
               var digest = document.getElementById('release-digest');
               digest.querySelector('code').textContent = setup.digest.slice(7);
               digest.hidden = false;
+              digest.querySelector('button').addEventListener('click', function () {
+                copy(setup.digest.slice(7), 'hash-status', 'Контрольная сумма скопирована.');
+              });
               var pinnedSetup = releaseLink.href.replace('/tag/', '/download/') + '/StavkaApp-win-Setup.exe';
-              document.getElementById('main-button').href = pinnedSetup;
-              document.getElementById('main-button-2').href = pinnedSetup;
+              document.querySelectorAll('a[href$="/StavkaApp-win-Setup.exe"]').forEach(function (link) {
+                link.href = pinnedSetup;
+              });
             }
           }
           // Описание выпуска — простой текст: «- пункт» становится списком, строка со значком — подзаголовком.
@@ -510,7 +587,14 @@
                 var h = document.createElement(/^(✨|🔧|##)/.test(line) ? 'h3' : 'p'); h.textContent = line.replace(/^#+\s*/, '').replace(/\*\*/g, ''); box.appendChild(h); count++;
               }
             });
-            if (box.childNodes.length) { document.getElementById('news').hidden = false; }
+            if (box.childNodes.length) {
+              var news = document.getElementById('news');
+              news.hidden = false;
+              if (heroNews) {
+                heroNews.href = '#news';
+                heroNews.addEventListener('click', function () { news.open = true; });
+              }
+            }
           }
         })
         .catch(function () {});

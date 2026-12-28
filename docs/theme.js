@@ -17,7 +17,21 @@
   }
   document.documentElement.setAttribute('data-theme', current);
 
+  function next() {
+    return THEMES[(THEMES.findIndex(function (t) { return t[0] === current; }) + 1) % THEMES.length];
+  }
+  function choose(theme) {
+    current = theme;
+    apply();
+    try { localStorage.setItem(KEY, current); } catch (e) { /* только на этой странице */ }
+    mark();
+  }
   function mark() {
+    document.querySelectorAll('.themes .cycle').forEach(function (b) {
+      b.className = 'cycle sw-' + next()[0];
+      b.title = 'Сменить тему · ' + next()[1];
+      b.setAttribute('aria-label', b.title);
+    });
     document.querySelectorAll('.themes .sw').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === current ? 'true' : 'false');
     });
@@ -25,6 +39,11 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.themes').forEach(function (box) {
+      var cycle = document.createElement('button');
+      cycle.type = 'button';
+      cycle.className = 'cycle';
+      cycle.addEventListener('click', function () { choose(next()[0]); });
+      box.appendChild(cycle);
       THEMES.forEach(function (t) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -33,10 +52,7 @@
         b.title = t[1] + ' тема';
         b.setAttribute('aria-label', t[1] + ' тема');
         b.addEventListener('click', function () {
-          current = t[0];
-          apply();
-          try { localStorage.setItem(KEY, current); } catch (e) { /* не страшно: тема применится до перезагрузки */ }
-          mark();
+          choose(t[0]);
         });
         box.appendChild(b);
       });
