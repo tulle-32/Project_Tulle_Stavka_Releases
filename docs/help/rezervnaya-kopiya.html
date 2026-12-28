@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Как не потерять свои данные — справка «Ставки»</title>
+<title>Как перенести портфель на другой компьютер — справка «Ставки»</title>
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
-<!-- Собрано скриптом Claude/tools/docs/build-help.py из docs/user/ — руками не править. -->
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
 <style>
   :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
   * { box-sizing: border-box; }
@@ -29,30 +29,51 @@
   a { color:var(--accent2); }
   .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
   ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; display:block; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
   td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
   .card:hover { background:var(--surface2); border-color:var(--line-hover); }
   .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
 <main>
-<p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
-<h1>Как не потерять свои данные</h1>
-<p>Ваш портфель, цели и настройки хранятся на этом компьютере; копия спасёт их при поломке диска или переустановке.</p>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
+<h1>Как перенести портфель на другой компьютер</h1>
+<p><strong>Восстановление заменит текущие продукты и настройки.</strong> Если на новом компьютере уже есть портфель, сначала сохраните его в отдельный файл.</p>
+<p>На старом компьютере сохраните копию в файл. Проверьте её в окне «Резервная копия» командой <strong>«Проверить файл копии…»</strong>. Передайте файл на новый компьютер и откройте <strong>«Настройки» → «Копии и восстановление» → «Восстановить из файла…»</strong>.</p>
 <h2>Что получите</h2>
 <p>Свежая копия данных, из которой можно всё восстановить.</p>
 <h2>Шаги: сделать копию</h2>
 <ol><li>Откройте <strong>⚙ → «Копии и восстановление»</strong>.</li><li>Нажмите <strong>«Сохранить копию в файл…»</strong> — выберите, куда положить файл. Это разовая копия, например перед переездом.</li><li>Чтобы копии делались сами, выберите частоту в строке <strong>«Автокопия»</strong> и при желании <strong>«Выбрать папку…»</strong>; хранятся 30 последних копий. Посмотреть их — <strong>«Открыть папку с копиями»</strong>.</li><li>Раз в какое-то время скопируйте папку с копиями на внешний диск или в облако — копия на том же компьютере не спасёт от поломки самого компьютера. Для облака включите шифрование (см. «Как зашифровать автокопии»).</li></ol>
 <h2>Шаги: восстановить данные из копии</h2>
-<ol><li>Откройте <strong>⚙ → «Копии и восстановление» → «Восстановить из файла…»</strong>. Если портфель пуст, на «Главном» есть кнопка <strong>«Восстановить из файла копии»</strong>.</li><li>Выберите файл копии. Если он зашифрован, введите <strong>«Пароль от файла»</strong> и нажмите <strong>«Расшифровать»</strong>.</li><li>Программа покажет, что в файле («В файле …: …»), и оценку, можно ли им пользоваться. Хотите только проверить файл, ничего не меняя, — <strong>«Проверить файл копии…»</strong>.</li><li>Восстановление заменит текущий портфель и настройки. Если хотите только добавить продукты, воспользуйтесь <a href="dobavit-vklad.html">импортом таблицы</a>. Для восстановления нажмите <strong>«Заменить мои данные»</strong>. Перед заменой программа сама сохранит копию текущих данных в папку копий и назовёт файл: если что-то пойдёт не так, вернуться можно к ней.</li><li>Программа перезапустится: продукты и настройки будут из копии. Ставки банков в копию не входят — они соберутся заново.</li></ol>
+<ol><li>Откройте <strong>⚙ → «Копии и восстановление» → «Восстановить из файла…»</strong>. Если портфель пуст, на «Главном» есть кнопка <strong>«Восстановить из файла копии»</strong>.</li><li>Выберите файл копии. Если он зашифрован, введите <strong>«Пароль от файла»</strong> и нажмите <strong>«Расшифровать»</strong>.</li><li>Программа покажет, что в файле («В файле …: …»), и оценку, можно ли им пользоваться. Хотите только проверить файл, ничего не меняя, — <strong>«Проверить файл копии…»</strong>.</li><li>Восстановление заменит текущий портфель и настройки. Если хотите только добавить продукты, воспользуйтесь <a href="dobavit-vklad.html#import">импортом таблицы</a>. Для восстановления нажмите <strong>«Заменить мои данные»</strong>. Перед заменой программа сама сохранит копию текущих данных в папку копий и назовёт файл: если что-то пойдёт не так, вернуться можно к ней.</li><li>Программа перезапустится: продукты и настройки будут из копии. Ставки банков в копию не входят — они соберутся заново.</li></ol>
 <h2>Если не так</h2>
-<table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Копий нет</td><td>Автокопия выключена</td><td>Выберите частоту в строке «Автокопия»</td></tr><tr><td>Файл копии не открывается</td><td>Файл повреждён или это не копия «Ставки»</td><td>Нажмите «Проверить файл копии…», попробуйте другой файл из папки копий</td></tr><tr><td>Просит «Пароль от файла»</td><td>Копия зашифрована</td><td>Введите пароль, которым файл был зашифрован; без него открыть копию нельзя</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">Копий нет</td><td data-label="Почему">Автокопия выключена</td><td data-label="Что делать">Выберите частоту в строке «Автокопия»</td></tr><tr><td data-label="Что видите">Файл копии не открывается</td><td data-label="Почему">Файл повреждён или это не копия «Ставки»</td><td data-label="Что делать">Нажмите «Проверить файл копии…», попробуйте другой файл из папки копий</td></tr><tr><td data-label="Что видите">Просит «Пароль от файла»</td><td data-label="Почему">Копия зашифрована</td><td data-label="Что делать">Введите пароль, которым файл был зашифрован; без него открыть копию нельзя</td></tr></tbody></table>
 <h2>Окно «Резервная копия»</h2>
 <p>Три главных действия — одним блоком: <strong>сохранить копию в файл</strong>, <strong>восстановить из файла</strong>, <strong>проверить файл копии</strong> (ничего не заменяя). Ниже — перенос на другой компьютер зашифрованным файлом. Ставки банков в копию не входят: программа загрузит их заново.</p>
 <p>Вверху окна «Резервная копия» написано, когда была последняя автоматическая копия; если их ещё не было — об этом сказано прямо.</p>

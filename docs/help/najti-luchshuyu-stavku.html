@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
-<!-- Собрано скриптом Claude/tools/docs/build-help.py из docs/user/ — руками не править. -->
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
 <style>
   :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
   * { box-sizing: border-box; }
@@ -29,35 +29,52 @@
   a { color:var(--accent2); }
   .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
   ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; display:block; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
   td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
   .card:hover { background:var(--surface2); border-color:var(--line-hover); }
   .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
 <main>
-<p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
 <h1>Как найти лучшую ставку</h1>
-<p>Хотите увидеть, где сейчас платят больше по вкладу или накопительному счёту.</p>
-<p>У счёта ПСБ «Акцент на процент» в режиме «Без условий» показана базовая ставка. Откройте карточку, чтобы сравнить пороги покупок за прошлый месяц, соответствующие ставки и лимит суммы. Подробный расчёт налога раскрывается по нажатию. При переходе к следующему предложению в той же панели он останется открыт.</p>
+<p>Откройте <strong>«Ставки»</strong>, выберите <strong>«Вклады»</strong> или <strong>«Накопительные счета»</strong> и укажите сумму. Для вклада задайте срок. Выберите предложение и нажмите <strong>«Открыть страницу продукта»</strong>, чтобы проверить условия у банка.</p>
 <h2>Что получите</h2>
 <p>Список предложений под вашу сумму и срок с расчётом дохода.</p>
-<p>В карточке ставки длинное название банка переносится на следующую строку.</p>
 <h2>Шаги</h2>
 <ol><li>Откройте <strong>«Ставки»</strong> и выберите <strong>«Вклады»</strong> или <strong>«Накопительные счета»</strong>.</li><li>Введите <strong>сумму</strong> — таблица покажет расчётный доход за срок вклада или за год для накопительного счёта. В столбце «В месяц» можно сравнить доход в пересчёте на месяц. Выберите <strong>срок</strong> — или нажмите таблетку под панелью: «На 3 месяца», «На полгода», «На год», «С пополнением». Включённая таблетка залита акцентом и отмечена ✓, повторное нажатие её снимает; справа видно, сколько предложений подходит («28 из 30»).</li><li>Нужно уточнить — кнопка <strong>«Фильтры»</strong>: банки, срок, условия, ставка, «для кого», где найдено, избранное и ваши сохранённые наборы; на кнопке видно, сколько условий включено. Всё включённое показано строкой чипов над таблицей — крестик у чипа снимает одно условие, «Сбросить всё» — все сразу. Кнопка «Сбросить» рядом с «Фильтрами» появляется, только когда есть что сбрасывать. Поиск по названию банка и продукта — Ctrl+F; вид таблицы — «⚙ Вид» справа в той же строке. В разделе «Условия» капитализация, пополнение и снятие — переключатели «Не важно · Да · Нет», все три варианта видны сразу. Отдельной галочки «Без спецусловий» нет: то же делает переключатель «Без условий» над таблицей, и наборы, сохранённые с этой галочкой, открываются в нём.</li><li>В подробностях предложения посмотрите <strong>«На руки»</strong>. Расчёт учитывает налог на проценты и уже занятую часть необлагаемого лимита.</li><li>Щёлкните по строке — справа откроется панель условий (её ширину можно менять, потянув за ручку слева от панели: таблица подстраивается сразу, пока вы тянете); сравнить несколько предложений можно звёздочкой «в избранное» и кнопкой сравнения.</li></ol>
 <p>Перед открытием нажмите <strong>«Открыть страницу продукта»</strong>. Сравните сумму, валюту, срок и способ выплаты процентов. Проверьте, кому доступна ставка и сколько действует надбавка. На сайте банка и на площадке могут быть разные условия. Если открылась архивная страница, проверьте действующие предложения банка.</p>
 <h2>Если не так</h2>
-<table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Ставок пока нет</td><td>Данные ещё не собраны</td><td><a href="obnovit-stavki.html">Обновите ставки</a></td></tr><tr><td>Под фильтр не подошло ничего</td><td>Данные есть, но текущие условия скрыли все предложения</td><td>Смягчите условие из подсказки или нажмите «Сбросить фильтры»</td></tr><tr><td>Предложение «пропало»</td><td>Банк убрал продукт или поменял сайт</td><td>В «Истории» видно, когда оно исчезло</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">Ставок пока нет</td><td data-label="Почему">Данные ещё не собраны</td><td data-label="Что делать"><a href="obnovit-stavki.html">Обновите ставки</a></td></tr><tr><td data-label="Что видите">Под фильтр не подошло ничего</td><td data-label="Почему">Данные есть, но текущие условия скрыли все предложения</td><td data-label="Что делать">Смягчите условие из подсказки или нажмите «Сбросить фильтры»</td></tr><tr><td data-label="Что видите">Предложение «пропало»</td><td data-label="Почему">Банк убрал продукт или поменял сайт</td><td data-label="Что делать">В «Истории» видно, когда оно исчезло</td></tr></tbody></table>
 <p>Выберите предложение и нажмите <strong>⋯</strong> справа над таблицей или щёлкните по строке правой кнопкой. Из меню строки можно открыть страницу продукта, историю ставки или карточку банка, добавить предложение в избранное, сравнение или портфель, уточнить фильтр и скопировать данные. Правый щелчок по заголовку открывает отдельное меню колонок. Двойной щелчок по границе заголовка подгоняет ширину колонок под таблицу.</p>
 <p>Последние фильтры сохраняются отдельно для вкладов и накопительных счетов. Строка поиска в последний набор не попадает.</p>
 <p>В окне сравнения можно сопоставить до шести предложений, убрать отдельное предложение и оставить только различающиеся условия. Если указана общая сумма, она видна над результатами. Доход за срок рассчитывается отдельно для каждого предложения. Часто используемые условия можно сохранить в разделе наборов окна <strong>«Фильтры»</strong>. Там же набор можно переименовать или удалить.</p>
-<p>Окно «Подобрать вклад» (с 1.852.0): шапка, кнопки «Открыть» у вариантов стали контурными, главная кнопка — «Все подходящие в Ставках».</p>
 <p>Отмеченные звёздочкой предложения (<strong>«Избранное»</strong>) смотрите во вкладке <strong>«Ставки»</strong> с фильтром «★ Избранное»: на странице «Анализ» блока «Избранное» больше нет — он про рынок, а «Анализ» про ваши деньги; в плашке «Подобрать вклад» остаётся ссылка «Избранное — во вкладке «Ставки» ›» (с 1.880.0).</p>
 <p>Если число не распознано, программа помечает поле и продолжает отбор по остальным условиям. При пустом списке она подсказывает, какое одно условие можно убрать, когда это вернёт предложения.</p>
 <p>При заданной сумме кнопка с символом валюты ставит выше вклад с большим доходом за весь срок. Кнопка «%» сортирует по годовой ставке. Предложения вне введённой суммы идут после подходящих.</p>

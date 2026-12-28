@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
-<!-- Собрано скриптом Claude/tools/docs/build-help.py из docs/user/ — руками не править. -->
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
 <style>
   :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
   * { box-sizing: border-box; }
@@ -29,28 +29,48 @@
   a { color:var(--accent2); }
   .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
   ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; display:block; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
   td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
   .card:hover { background:var(--surface2); border-color:var(--line-hover); }
   .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
 <main>
-<p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
 <h1>Как посмотреть программу на примере</h1>
-<p>Свои вклады вносить пока не хочется, но хочется увидеть, как всё выглядит с цифрами.</p>
+<p>Нажмите <strong>Ctrl+K</strong> и найдите <strong>«Попробовать на примере»</strong>. Программа добавит пять учебных записей с меткой «Пример».</p>
 <h2>Что получите</h2>
 <p>Пять вымышленных продуктов с меткой «Пример». Ваши настоящие данные они не затрагивают.</p>
 <h2>Шаги</h2>
 <ol><li>При первом запуске на последнем экране приветствия нажмите <strong>«Попробовать на примере»</strong>. Или нажмите <strong>Ctrl+K</strong> и выберите <strong>«Попробовать на примере: пять вымышленных продуктов»</strong>.</li><li>Посмотрите «Портфель», «Анализ» и «Выплаты».</li><li>Закончив, нажмите <strong>«Закрыть пример»</strong> в «Портфеле» или <strong>Ctrl+K</strong> → <strong>«Убрать примеры»</strong>. Стираются только примеры.</li></ol>
 <h2>Если не так</h2>
-<table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Команды «Попробовать на примере» нет</td><td>Она нужна пустой программе, а у вас уже есть продукты</td><td>Сначала удалите или закройте свои продукты, если нужен пример</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">Команды «Попробовать на примере» нет</td><td data-label="Почему">Она нужна пустой программе, а у вас уже есть продукты</td><td data-label="Что делать">Оставьте свои продукты без изменений. Не закрывайте и не удаляйте их ради демонстрации</td></tr></tbody></table>
 </main>
 </body>
 </html>

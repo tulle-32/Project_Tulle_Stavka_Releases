@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как пересчитать сумму в другую валюту — справка «Ставки»</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
+<style>
+  :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 "SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; -webkit-font-smoothing:antialiased; padding-left:max(0px,env(safe-area-inset-left,0px)); padding-right:max(0px,env(safe-area-inset-right,0px)); }
+  .glow { position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--glow); }
+  nav { position:sticky; top:0; z-index:20; backdrop-filter:saturate(1.6) blur(18px); background:var(--nav); border-bottom:1px solid var(--line); margin-bottom:28px; }
+  nav .bar { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:24px; height:60px; padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px)); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); font-size:1.05rem; text-decoration:none; }
+  .brand img { width:28px; height:28px; border-radius:8px; display:block; }
+  nav .links { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:.95rem; }
+  nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--fg); }
+  nav .links a.pill { display:inline-flex; align-items:center; padding:9px 18px; border-radius:999px; background:var(--pill-bg); color:var(--pill-fg); font-weight:650; } nav .links a.pill:hover { background:var(--pill-hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { nav .bar { gap:12px; } nav .links { gap:12px; } nav .links a.pill { padding:8px 14px; } nav .links a:not(.pill):not(.keep) { display:none; } }
+  @media (max-width:430px) { .brand span { display:none; } }
+  main { max-width:760px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)) 56px; }
+  h1 { font-size:2rem; margin:0 0 14px; letter-spacing:-.025em; text-wrap:balance; }
+  h2 { font-size:1.2rem; margin:28px 0 8px; letter-spacing:-.015em; }
+  a { color:var(--accent2); }
+  .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
+  ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
+  td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
+  .card:hover { background:var(--surface2); border-color:var(--line-hover); }
+  .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
+<main>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
+<h1>Как пересчитать сумму в другую валюту</h1>
+<p>Допустим, у вас 3 миллиона рублей, а нужно знать, сколько это в долларах, евро или тенге. Программа пересчитывает по <strong>официальным курсам центральных банков</strong> — Банка России, Нацбанка Беларуси, Молдовы и Казахстана. Курсы обновляются сами вместе со ставками.</p>
+<h2>Что получите</h2>
+<p>Одну сумму сразу во всех валютах (рубль, белорусский рубль, лей, тенге, доллар, евро, юань), у каждой — «1 ₽ = $0,0122» и подпись: чей курс и на какую дату. Если курс старше трёх дней, над подписью — жёлтая пометка «курс от 19.11». Официальный курс банка — не тот, по которому меняют в обменнике: там курс другой.</p>
+<h2>Шаги</h2>
+<ol><li>Нажмите <strong>Ctrl+K</strong> и выберите <strong>«Калькулятор валют»</strong>. Или в <strong>«Портфеле»</strong> нажмите метку валюты («₽ RUB ▾») над суммой «В продуктах» и выберите <strong>«Калькулятор валют…»</strong>.</li><li>Впишите сумму и выберите её валюту.</li><li>Ниже появятся эквиваленты во всех остальных валютах.</li><li>Чтобы считать от другой валюты, щёлкните её строку: она станет валютой суммы, а её сумма — исходной. Кнопка <strong>«Копировать»</strong> у строки кладёт сумму числом в буфер обмена.</li></ol>
+<h2>Итог «Портфеля» в одной валюте</h2>
+<p>Откройте <strong>«Настройки» → «Язык и страна» → «Валюта итогов»</strong>. По умолчанию выбрана валюта страны рынка.</p>
+<p>Выбранная валюта действует не только на плашке «Портфеля»: на экране «Анализ» (доли, срок-лента, тренд дохода) и в «Динамике» на главной суммы тоже пересчитываются в неё. Страховка АСВ и налог всегда считаются в валюте страны — так устроены лимит и налог.</p>
+<h2>Чей курс брать</h2>
+<p><strong>⚙ → «Язык и страна» → «Курс валют»</strong>: «По стране» (нацбанк вашей страны; в России — Банк России) или конкретный банк. Меняется сразу, перезапуск не нужен. Если у выбранного банка нет нужной валюты, программа берёт курс Банка России и пишет об этом в подписи.</p>
+<h2>Если не так</h2>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">«Курсов валют пока нет»</td><td data-label="Почему">Программа ещё не получила курсы (первый запуск, нет сети)</td><td data-label="Что делать">Подождите минуту после обновления ставок и откройте калькулятор снова</td></tr><tr><td data-label="Что видите">Курс отличается от обменника</td><td data-label="Почему">Это официальный курс банка, а обменник берёт свою наценку</td><td data-label="Что делать">Для сверки смотрите подпись под результатом</td></tr><tr><td data-label="Что видите">Жёлтая пометка «курс от …»</td><td data-label="Почему">Банк давно не публиковал курс: выходные, праздники или не было связи</td><td data-label="Что делать">Суммы посчитаны по последнему курсу; после обновления ставок пометка уйдёт</td></tr><tr><td data-label="Что видите">Сумма отличается на копейки от другого сайта</td><td data-label="Почему">Другой банк или другая дата курса</td><td data-label="Что делать">Выберите тот же банк в ⚙ → «Язык и страна» → «Курс валют»</td></tr></tbody></table>
+</main>
+</body>
+</html>

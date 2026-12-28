@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
-<!-- Собрано скриптом Claude/tools/docs/build-help.py из docs/user/ — руками не править. -->
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
 <style>
   :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
   * { box-sizing: border-box; }
@@ -29,33 +29,53 @@
   a { color:var(--accent2); }
   .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
   ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; display:block; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
   td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
   .card:hover { background:var(--surface2); border-color:var(--line-hover); }
   .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
 <main>
-<p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
 <h1>Где лежат ваши данные и что уходит наружу</h1>
-<p>Все ваши вклады, цели и настройки хранятся только на вашем компьютере.</p>
+<p>Портфель, цели и настройки хранятся на вашем компьютере. При переезде на новый компьютер <a href="rezervnaya-kopiya.html">перенесите данные из резервной копии</a>.</p>
 <h2>Что получите</h2>
 <p>Понимание, где искать данные и что программа отправляет в интернет.</p>
 <h2>Где что лежит</h2>
-<table><thead><tr><th>Что</th><th>Где</th></tr></thead><tbody><tr><td>Программа</td><td><code>%LocalAppData%\StavkaApp</code> (у MSI — <code>C:\Program Files</code>)</td></tr><tr><td>Ваши данные: портфель, настройки, копии</td><td><code>%LocalAppData%\StavkaData</code></td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что</th><th scope="col">Где</th></tr></thead><tbody><tr><td data-label="Что">Программа</td><td data-label="Где"><code>%LocalAppData%\StavkaApp</code> (у MSI — <code>C:\Program Files</code>)</td></tr><tr><td data-label="Что">Ваши данные: портфель, настройки, копии</td><td data-label="Где"><code>%LocalAppData%\StavkaData</code></td></tr></tbody></table>
 <p>Данные лежат отдельно от программы: обновление и переустановка их не затрагивают, удаление программы — тоже. Папку данных можно перенести на другой диск — <a href="rezervnaya-kopiya.html">как не потерять данные</a>.</p>
 <h2>Что уходит наружу</h2>
 <p>Ваши вклады, суммы, цели и контакты остаются на компьютере: ни один из адресов ниже их не получает. Любому сайту в интернете виден сам факт обращения — ваш интернет-адрес (IP) и название программы с номером версии.</p>
-<table><thead><tr><th>Куда</th><th>Зачем</th><th>Что сообщается</th><th>Когда</th></tr></thead><tbody><tr><td>Сайты банков и сервисы сравнения ставок (banki.ru, sravni.ru, finuslugi.ru), сайт Банка России (cbr.ru)</td><td>Ставки, ключевая ставка, сведения о банках</td><td>Обычный запрос страницы, как у браузера</td><td>При обновлении ставок</td></tr><tr><td>Главная страница сайта банка</td><td>Взять значок (логотип) банка</td><td>Обычный запрос страницы</td><td>Один раз на банк; выключается в ⚙ → «Показывать логотипы банков»</td></tr><tr><td>Сервисы значков сайтов Яндекса (favicon.yandex.net) и Google (google.com/s2/favicons)</td><td>Запасной путь к значку, если на сайте банка его нет</td><td>Адрес сайта банка (публичный), ничего о вас</td><td>Только если включён ⚙ → «Запасной источник значков банков» (включён по умолчанию, можно выключить)</td></tr><tr><td>GitHub: репозиторий выпусков (github.com)</td><td>Проверка и скачивание новых версий</td><td>Номер версии программы</td><td>Если не выключено в ⚙ → «Обновления программы»</td></tr><tr><td>raw.githubusercontent.com</td><td>Файл удалённых настроек обновлений (config.json)</td><td>Номер версии программы</td><td>Раз в несколько часов, пока программа открыта; для установленной программы</td></tr><tr><td>gu-st.ru (сайт Госуслуг)</td><td>Скачать промежуточный сертификат Минцифры, нужный для открытия части сайтов банков</td><td>Обычный запрос файла</td><td>Только когда у программы заканчивается запас срока сертификата (меньше 90 дней), проверка раз в сутки</td></tr><tr><td>ipinfo.io и несколько обычных сайтов (ya.ru, vk.com, mail.ru, gstatic.com)</td><td>Выяснить, почему банк не отвечает: мешает VPN, провайдер или нет интернета</td><td>Ваш интернет-адрес (IP)</td><td>Только по вашему выбору, по умолчанию выключено: галочка «Добавить сведения о сети» в окне «Отчёт для разработчика» или переключатель ⚙ → «Для продвинутых» → «Сведения о сети»</td></tr></tbody></table>
-<p>Больше программа никуда не обращается: рассылок, статистики и учётной записи нет. Что-то уходит разработчику, только если вы сами отправите письмо кнопкой «Отправить разработчику» или файл отчёта.</p>
+<table><thead><tr><th scope="col">Куда</th><th scope="col">Зачем</th><th scope="col">Что сообщается</th><th scope="col">Когда</th></tr></thead><tbody><tr><td data-label="Куда">Сайты банков и сервисы сравнения ставок (banki.ru, sravni.ru, finuslugi.ru), сайт Банка России (cbr.ru)</td><td data-label="Зачем">Ставки, ключевая ставка, сведения о банках</td><td data-label="Что сообщается">Обычный запрос страницы, как у браузера</td><td data-label="Когда">При обновлении ставок</td></tr><tr><td data-label="Куда">Главная страница сайта банка</td><td data-label="Зачем">Взять значок (логотип) банка</td><td data-label="Что сообщается">Обычный запрос страницы</td><td data-label="Когда">Один раз на банк; выключается в ⚙ → «Показывать логотипы банков»</td></tr><tr><td data-label="Куда">Сервисы значков сайтов Яндекса (favicon.yandex.net) и Google (google.com/s2/favicons)</td><td data-label="Зачем">Запасной путь к значку, если на сайте банка его нет</td><td data-label="Что сообщается">Адрес сайта банка (публичный), ничего о вас</td><td data-label="Когда">Только если включён ⚙ → «Запасной источник значков банков» (включён по умолчанию, можно выключить)</td></tr><tr><td data-label="Куда">GitHub: репозиторий выпусков (github.com)</td><td data-label="Зачем">Проверка и скачивание новых версий</td><td data-label="Что сообщается">Номер версии программы</td><td data-label="Когда">Если не выключено в ⚙ → «Обновления программы»</td></tr><tr><td data-label="Куда">raw.githubusercontent.com</td><td data-label="Зачем">Файл удалённых настроек обновлений (config.json)</td><td data-label="Что сообщается">Номер версии программы</td><td data-label="Когда">Раз в несколько часов, пока программа открыта; для установленной программы</td></tr><tr><td data-label="Куда">gu-st.ru (сайт Госуслуг)</td><td data-label="Зачем">Скачать промежуточный сертификат Минцифры, нужный для открытия части сайтов банков</td><td data-label="Что сообщается">Обычный запрос файла</td><td data-label="Когда">Только когда у программы заканчивается запас срока сертификата (меньше 90 дней), проверка раз в сутки</td></tr><tr><td data-label="Куда">ipinfo.io и несколько обычных сайтов (ya.ru, vk.com, mail.ru, gstatic.com)</td><td data-label="Зачем">Выяснить, почему банк не отвечает: мешает VPN, провайдер или нет интернета</td><td data-label="Что сообщается">Ваш интернет-адрес (IP)</td><td data-label="Когда">Только по вашему выбору, по умолчанию выключено: галочка «Добавить сведения о сети» в окне «Отчёт для разработчика» или переключатель ⚙ → «Для продвинутых» → «Сведения о сети»</td></tr></tbody></table>
+<p>Для работы с портфелем учётная запись не нужна. Перед <a href="otchet-razrabotchiku.html">отправкой отчёта</a> проверьте, какие сведения вы выбрали для передачи.</p>
 <h2>Если не так</h2>
-<table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Хочу перенести программу на другой компьютер</td><td>Данные отдельно от программы</td><td>Установите программу и скопируйте папку <code>StavkaData</code> на новое место</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">Хочу перенести портфель на другой компьютер</td><td data-label="Почему">Установщик не переносит данные</td><td data-label="Что делать">Сохраните <a href="rezervnaya-kopiya.html">резервную копию</a> на старом компьютере, проверьте файл и восстановите его на новом</td></tr></tbody></table>
 </main>
 </body>
 </html>

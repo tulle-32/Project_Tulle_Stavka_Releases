@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../theme.css">
 <script src="../theme.js"></script>
-<!-- Собрано скриптом Claude/tools/docs/build-help.py из docs/user/ — руками не править. -->
+<!-- Собрано скриптом scripts/ai/docs/build-help.py из docs/user/ — руками не править. -->
 <style>
   :root { --card:var(--surface); } /* цвета — в ../theme.css (тёмная, светлая, розовая) */
   * { box-sizing: border-box; }
@@ -29,35 +29,55 @@
   a { color:var(--accent2); }
   .crumbs { color:var(--muted); font-size:.92rem; margin-bottom:16px; }
   ol, ul { padding-left:1.3rem; } li { margin-bottom:6px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; display:block; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; table-layout:fixed; }
   td, th { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
   code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:block; text-decoration:none; color:var(--fg); transition:background .15s, border-color .15s; }
   .card:hover { background:var(--surface2); border-color:var(--line-hover); }
   .card small { display:block; color:var(--muted); margin-top:2px; }
+  main { overflow-wrap:anywhere; }
+  [id] { scroll-margin-top:80px; }
+  .brand img { flex:none; }
+  .setup { display:inline-block; background:var(--pill-bg); color:var(--pill-fg); padding:10px 18px; border-radius:12px; font-weight:650; text-decoration:none; }
+  #help-reset { color:var(--accent2); font:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; }
+  #help-status { margin:4px 0; }
+  @media (max-width:600px) {
+    h1 { font-size:1.65rem; line-height:1.3; }
+    table, tbody, tr, td { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { border:1px solid var(--line); background:var(--card); padding:12px; border-radius:12px; margin-bottom:12px; }
+    td { border:0; padding:0; }
+    td + td { margin-top:10px; }
+    td::before { display:block; content:attr(data-label); color:var(--muted); font-size:.9rem; font-weight:600; }
+  }
+  @media (max-width:390px) {
+    nav .bar { padding-inline:10px; gap:6px; }
+    nav .links { gap:8px; font-size:.85rem; }
+    nav .links a.pill { padding:8px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt=""><span>Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" href="../index.html#download">Скачать</a></div></div></nav>
+<nav><div class="bar"><a class="brand" href="../index.html"><img src="../icon-64.png" alt="Ставка"><span aria-hidden="true">Ставка</span></a><div class="links"><a href="../index.html#features">Возможности</a><a href="../index.html#privacy">Конфиденциальность</a><a class="keep" href="index.html">Справка</a><span class="themes" role="group" aria-label="Оформление"></span><a class="pill" data-download-nav href="../index.html#download">Скачать</a></div></div></nav>
 <main>
-<p class="crumbs"><a href="index.html">← Справка</a> · <a href="../index.html">Скачать «Ставку»</a></p>
+<p class="crumbs"><a href="index.html">← Справка</a></p>
 <h1>Как подтвердить выплату процентов</h1>
-<p>Банк выплатил проценты — отметьте это, чтобы программа считала доход и налог по фактическим суммам.</p>
+<p>В <strong>«Выплатах»</strong> выберите <strong>«Ждут»</strong>. Здесь видны выплаты без отметки за сегодня и предыдущие 35 дней. Более ранние даты ищите в <strong>«Пропущены»</strong>, будущие — во <strong>«Впереди»</strong>. После импорта из таблицы проверьте в карточке каждого продукта, как часто банк платит проценты.</p>
 <h2>Что получите</h2>
 <p>В «Выплатах» видно, какие суммы вы подтвердили. В прогнозе налога для дат без подтверждения программа использует расчёт по условиям продукта.</p>
 <h2>Если вы добавили вклад или счёт позже</h2>
 <p>Укажите дату открытия по договору. Программа восстановит график выплат с этой даты. Вклад с единственной выплатой в конце срока попадёт в расчёт налога за год выплаты. Для счёта с переменным остатком проверьте историю пополнений, снятий и ставок. Сверьте суммы с выпиской банка.</p>
 <p>Если указать одной суммой проценты, полученные до добавления продукта, в налоговом обзоре эта сумма заменит расчёт за соответствующий период. Отдельных подтверждений по месяцам в журнале при этом не появится.</p>
 <h2>Шаги</h2>
-<ol><li>Откройте <strong>«Выплаты»</strong> — число рядом с названием в меню показывает, сколько выплат ждут подтверждения.</li><li>У ждущей выплаты нажмите <strong>«Пришло ✓»</strong>, если деньги пришли в ожидаемой сумме.</li><li>Пришло другое — выберите <strong>«Другая сумма…»</strong> или <strong>«Ввести факт»</strong> и впишите, сколько на самом деле.</li><li>Деньги не пришли — нажмите <strong>«Не пришло»</strong>: напоминание исчезнет. В налоговом обзоре расчётная сумма может остаться. Если по выписке банк начислил 0 ₽, укажите 0 ₽ в строке выплаты.</li></ol>
+<ol><li>Откройте <strong>«Выплаты»</strong> — число рядом с названием в меню показывает, сколько выплат ждут подтверждения.</li><li>У ждущей выплаты нажмите <strong>«Пришло»</strong>, если деньги пришли в ожидаемой сумме.</li><li>Пришло другое — выберите <strong>«Другая сумма…»</strong> или <strong>«Ввести факт»</strong> и впишите, сколько на самом деле.</li><li>Деньги не пришли — нажмите <strong>«Не пришло»</strong>: напоминание исчезнет. В налоговом обзоре расчётная сумма может остаться. Если по выписке банк начислил 0 ₽, укажите 0 ₽ в строке выплаты.</li></ol>
 <p>Чтобы найти выплату, введите название банка или продукта в строке поиска. Цифры в шапке показывают итог за весь выбранный год или за все годы.</p>
 <p>«Подтверждено» показывает сумму отмеченных выплат. Ниже отдельно видны расчёт за уже наступившие даты без отметки и прогноз будущих выплат за выбранный период.</p>
 <p>В открытом месяце можно вписать месячный итог по выписке и увидеть разницу с подтверждёнными выплатами. Этот расчёт сам по себе не меняет ни одну выплату.</p>
 <p>В общем списке у ждущей выплаты есть одно поле ввода в блоке «Ждут ответа». В месяце это поле повторно не показывается.</p>
 <h2>Если не так</h2>
-<table><thead><tr><th>Что видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Выплата осталась «ждёт», хотя прошла давно</td><td>Вы её ещё не подтвердили</td><td>Нажмите «Пришло ✓» или «Не пришло»</td></tr><tr><td>Нажали не ту кнопку</td><td>Случайный щелчок</td><td>Откройте журнал выплат и исправьте запись</td></tr><tr><td>Банк не заплатил, а «Не пришло» не подходит</td><td>Нужна запись «получено 0 ₽»</td><td>Впишите <strong>0</strong> в поле «сколько пришло» — запись станет подтверждённой с суммой 0 ₽</td></tr><tr><td>Закрыли вклад, а выплаты нет</td><td>Закрытый продукт остаётся в журнале строкой на дату закрытия</td><td>Впишите в неё, сколько банк выплатил при закрытии (можно 0 ₽)</td></tr><tr><td>Перенесли деньги сегодня, а процент «за прошлый месяц» посчитан</td><td>Проценты идут с дня, когда деньги легли: пополнение и снятие делите кнопками «Пополнить» и «Снять»</td><td>Внесите деньги через «Пополнить» с датой внесения — до неё процентов не будет. Меняете сумму в форме продукта — укажите в строке «Новая сумма — с какого дня» день внесения (по умолчанию сегодня; дата открытия — «исправляю ошибку ввода»)</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Что видите</th><th scope="col">Почему</th><th scope="col">Что делать</th></tr></thead><tbody><tr><td data-label="Что видите">Выплата осталась «ждёт», хотя прошла давно</td><td data-label="Почему">Вы её ещё не подтвердили</td><td data-label="Что делать">Нажмите «Пришло» или «Не пришло»</td></tr><tr><td data-label="Что видите">Нажали не ту кнопку</td><td data-label="Почему">Случайный щелчок</td><td data-label="Что делать">Откройте журнал выплат и исправьте запись</td></tr><tr><td data-label="Что видите">Банк не заплатил, а «Не пришло» не подходит</td><td data-label="Почему">Нужна запись «получено 0 ₽»</td><td data-label="Что делать">Впишите <strong>0</strong> в поле «сколько пришло» — запись станет подтверждённой с суммой 0 ₽</td></tr><tr><td data-label="Что видите">Закрыли вклад, а выплаты нет</td><td data-label="Почему">Закрытый продукт остаётся в журнале строкой на дату закрытия</td><td data-label="Что делать">Впишите в неё, сколько банк выплатил при закрытии (можно 0 ₽)</td></tr><tr><td data-label="Что видите">Перенесли деньги сегодня, а процент «за прошлый месяц» посчитан</td><td data-label="Почему">Проценты идут с дня, когда деньги легли: пополнение и снятие делите кнопками «Пополнить» и «Снять»</td><td data-label="Что делать">Внесите деньги через «Пополнить» с датой внесения — до неё процентов не будет. Меняете сумму в форме продукта — укажите в строке «Новая сумма — с какого дня» день внесения (по умолчанию сегодня; дата открытия — «исправляю ошибку ввода»)</td></tr></tbody></table>
 <p><strong>Быстрее мышью:</strong> щёлкните правой кнопкой по ждущей выплате в журнале — в меню первым стоит «Подтвердить выплату», внизу красным — «Не пришло…».</p>
 <h2>Как подтвердить несколько выплат</h2>
 <ol><li>Выберите год и при необходимости отфильтруйте журнал.</li><li>Раскройте <strong>«Сверьте суммы с выпиской и отметьте совпавшие выплаты»</strong>. Поставьте галочки только у совпавших сумм. Если измените год, поиск или фильтр, выбор придётся повторить.</li><li>Нажмите <strong>«Подтвердить выбранные»</strong>. Число в скобках показывает, сколько строк вы отметили. Если сумма в выписке отличается, введите её в отдельной строке выплаты.</li></ol>

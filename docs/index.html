@@ -8,15 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ставка">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Ставка — вклады, накопительные счета и портфель в одном окне">
-<meta property="og:description" content="Сравнение вкладов и накопительных счетов, ваш портфель и анализ «куда переложить деньги». Все данные остаются на вашем компьютере. Программа для Windows.">
+<meta property="og:title" content="Ставка — сравнение процентов и личный портфель">
+<meta property="og:description" content="Сравнивайте вклады и накопительные счета, следите за выплатами и оценивайте доход после налога. Портфель хранится на вашем компьютере. Приложение для Windows.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Ставка — вклады, накопительные счета и портфель в одном окне">
-<title>Ставка — вклады, накопительные счета и портфель в одном окне</title>
+<meta name="twitter:title" content="Ставка — сравнение процентов и личный портфель">
+<title>Ставка — сравнение процентов и личный портфель</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
-<meta name="description" content="Ставка: ставки по вкладам и накопительным счетам банков, ваш портфель, анализ «куда переложить деньги» и расчёт дохода после налога. Ваши данные остаются на вашем компьютере. Программа для Windows.">
+<meta name="description" content="Сравнивайте вклады и накопительные счета, следите за выплатами и оценивайте доход после налога. Портфель хранится на вашем компьютере. Приложение для Windows.">
 <!--
   Статическая страница скачивания для GitHub Pages. Снимки и оформление лежат рядом, метаданные выпуска загружаются через API GitHub.
   В шапке — три темы. На первом экране и в галерее — снимки с демонстрационными данными.
@@ -59,7 +59,7 @@
   .product-gallery a { display:grid; gap:8px; align-content:start; color:inherit; text-decoration:none; }
   .product-gallery a:hover strong { text-decoration:underline; }
   .product-gallery span { color:var(--muted); }
-  .screen-group-title { margin:30px 0 12px; }
+  .screen-group-title { margin:30px 0 12px; scroll-margin-top:80px; }
   .product-gallery a { scroll-margin-top:80px; }
   .product-gallery a:focus-visible, .product-gallery a:target {
     outline:2px solid var(--accent); outline-offset:4px; border-radius:14px;
@@ -113,8 +113,8 @@
     #screen-compare, .demo-viewer[data-screen="screen-compare"] { --crop-width:290%; --crop-x:-39%; --crop-y:-35%; }
     #screen-overview, .demo-viewer[data-screen="screen-overview"], .demo-viewer[data-screen="hero"] { --crop-width:240%; --crop-x:-35%; --crop-y:-52%; }
     #screen-portfolio, .demo-viewer[data-screen="screen-portfolio"] { --crop-x:-88%; --crop-y:-53%; }
-    #screen-payouts, .demo-viewer[data-screen="screen-payouts"] { --crop-width:250%; --crop-x:-75%; --crop-y:-45%; }
-    #screen-analysis, .demo-viewer[data-screen="screen-analysis"] { --crop-width:290%; --crop-x:-59%; --crop-y:-34%; }
+    #screen-payouts, .demo-viewer[data-screen="screen-payouts"] { --crop-width:235%; --crop-x:-77.5%; --crop-y:-46%; }
+    #screen-analysis, .demo-viewer[data-screen="screen-analysis"] { --crop-width:225%; --crop-x:-34%; --crop-y:-33%; }
     #screen-history, .demo-viewer[data-screen="screen-history"] { --crop-width:230%; --crop-x:-36%; --crop-y:-33%; }
     .demo-viewer { width:calc(100% - 24px); }
     .demo-viewer .demo-viewer-toggle { display:inline-flex; }
@@ -122,8 +122,8 @@
   .hero { padding-block:84px 40px; text-align:center; }
   .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:.88rem; }
   .eyebrow i { width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 12px var(--ok); }
-  .hero h1 { font-size:clamp(2.5rem,7vw,5rem); line-height:1.04; margin:22px auto 0; max-width:17ch; font-weight:750; }
-  .hero h1 em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1 { font-size:clamp(2.5rem,7vw,5rem); line-height:1.04; margin:22px auto 0; max-width:21ch; font-weight:750; }
+  .hero h1 em { display:block; font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .hero .lead { color:var(--muted); font-size:clamp(1.05rem,2vw,1.28rem); max-width:44rem; margin:22px auto 0; }
   .cta { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:34px; }
   .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:14px; font-weight:650; font-size:1.05rem; color:var(--btn-fg); background:var(--btn-bg); box-shadow:var(--btn-shadow); }
@@ -175,12 +175,24 @@
   .copy-result input { width:100%; font:inherit; color:var(--fg); background:var(--surface); padding:8px; border:1px solid var(--line); }
   .copy-hash { display:block; padding:8px 14px; margin-top:10px; border-radius:10px; background:var(--surface2); color:var(--accent2); font-size:1rem; }
   #news, #top { scroll-margin-top:76px; }
-  .steps { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 28px; padding-block:24px; border-block:1px solid var(--line); }
-  .steps h2 { font-size:1.2rem; }
+  .screen-jumps { display:none; }
+  #screens { padding-top:24px; }
+  #news-body { margin-bottom:16px; }
+  details { overflow-wrap:anywhere; }
+  @media (max-width:860px) {
+    .screen-jumps { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+    .screen-jumps a { padding:9px 12px; border-radius:12px; border:1px solid var(--line-hover); }
+    .files, .files tbody, .files tr, .files td { display:block; }
+    .files tr:first-child { display:none; }
+    .files tr { margin-bottom:16px; }
+    .files td { padding:4px 0; border:0; }
+    .files td:first-child { color:var(--muted); font-size:.9rem; }
+    details { padding-inline:14px; }
+  }
   @media (min-width:940px) {
     nav .wrap { max-width:1300px; }
     .hero { display:grid; grid-template-columns:43% 1fr; align-items:center; gap:4%; max-width:1300px; text-align:left; padding-block:52px; }
-    .hero h1 { font-size:clamp(2.6rem,4.2vw,3.7rem); margin-left:0; }
+    .hero h1 { font-size:clamp(2.05rem,3.5vw,2.9rem); margin-left:0; }
     .hero .lead { font-size:1.13rem; }
     .hero .cta, .hero-links { justify-content:flex-start; }
     .hero .cta { margin-top:24px; }
@@ -188,15 +200,16 @@
     .product-demo { margin:0; text-align:center; font-size:.9rem; }
   }
   @media (max-width:939px) {
-    .hero h1 { font-size:clamp(2.1rem,7vw,3rem); }
+    .hero h1 { font-size:clamp(1.6rem,8.3vw,3rem); }
     .hero { padding-top:26px; }
     .hero .lead { line-height:1.42; }
     .hero .btn { padding:12px 18px; }
     .product-demo { margin-top:22px; }
   }
   @media (max-width:680px) {
-    .steps { flex-direction:column; }
     .hero .cta .ghost { display:none; }
+    .hero .pc-copy.btn { font-size:1rem; padding-inline:14px; }
+    .hero h1 { font-size:clamp(1.55rem,7.95vw,3rem); }
     .hero .meta { margin-block:12px 6px; }
     .hero .eyebrow { font-size:.83rem; border-radius:14px; }
     .hero .eyebrow i { flex:none; }
@@ -241,7 +254,7 @@
       <a href="#privacy">Конфиденциальность</a>
       <a class="keep" href="help/index.html">Справка</a>
       <span class="themes" role="group" aria-label="Оформление"></span>
-      <a class="pill" href="#download">Скачать</a>
+      <a class="pill" data-download-nav href="#download">Скачать</a>
     </div>
   </div>
 </nav>
@@ -249,19 +262,16 @@
 <header class="hero wrap" id="top">
   <div>
     <span class="eyebrow"><i></i> Банки России, Беларуси, Молдовы и Казахстана</span>
-    <h1>Вклады, счета и портфель — <em>в одном окне</em></h1>
-    <p class="lead">Сравнивайте ставки банков, следите за выплатами и рассчитывайте доход после налога. Портфель хранится на вашем компьютере.</p>
+    <h1>Ставки банков, портфель и выплаты <em>в одном приложении</em></h1>
+    <p class="lead">Сравнивайте вклады и накопительные счета. Следите за выплатами и оценивайте доход после налога.</p>
     <div class="cta">
-      <a class="btn" id="main-button" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать для Windows</a>
-      <button type="button" class="btn" id="copy-site" hidden>Скопировать ссылку для ПК</button>
+      <a class="btn" data-setup id="main-button" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать для Windows</a>
       <a class="btn ghost" href="#features">Что умеет</a>
     </div>
-    <div class="copy-result" id="site-status" role="status"></div>
-    <p class="meta"><span id="platform-note">Windows 10 и 11 · без прав администратора</span><span data-release-version-line hidden> · версия <b data-release-version></b></span></p>
-
+    <p class="meta"><span id="platform-note">Windows 10 и 11 · без прав администратора</span><span data-release-version-line hidden> · версия <b data-release-version></b></span><br>После установки программа сама проверяет обновления.</p>
     <div class="hero-links">
       <a id="hero-news" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest">Что нового</a>
-      <a href="help/ustanovit-programmu.html">Как обновить</a>
+      <a href="help/ustanovit-programmu.html">Помощь с установкой</a>
     </div>
   </div>
   <figure class="product-demo">
@@ -271,17 +281,13 @@
   </figure>
 </header>
 
-<section class="wrap steps" aria-labelledby="first-steps">
-  <h2 id="first-steps">Первые шаги</h2>
-  <a href="help/ustanovit-programmu.html">Установить программу</a>
-  <a href="help/rezervnaya-kopiya.html">Перенести портфель из копии</a>
-  <a href="help/dobavit-vklad.html#:~:text=Импорт%20из%20Excel">Добавить продукты из Excel</a>
-</section>
-
 <section id="screens" class="wrap">
   <h2 class="sec-title">Посмотрите «Ставку» в работе</h2>
-  <p class="sec-lead">Все экраны на демонстрационных данных.</p>
-  <h3 class="screen-group-title">Вклады и счета</h3>
+  <p class="sec-lead">На снимках показаны примеры. Нажмите на снимок, чтобы увеличить.</p>
+  <div class="screen-jumps" role="group" aria-label="Разделы галереи">
+    <a href="#rates">Ставки</a><a href="#portfolio">Портфель</a><a href="#analysis">Анализ</a>
+  </div>
+  <h3 class="screen-group-title" id="rates">Вклады и счета</h3>
   <div class="product-gallery">
     <a id="screen-rates" data-demo-image href="screens/rates.png"><span class="screen-frame"><img src="screens/rates.png" width="1920" height="1080" loading="lazy"
       alt="Ставки по вкладам с фильтрами по сумме, сроку и условиям"></span><strong>Ставки по вкладам</strong>
@@ -293,7 +299,7 @@
       alt="Три банковских предложения с расчётом дохода на одинаковую сумму"></span><strong>Сравнение предложений</strong>
       <span>Сопоставьте доход, сроки и условия в одной таблице.</span></a>
   </div>
-  <h3 class="screen-group-title">Портфель и выплаты</h3>
+  <h3 class="screen-group-title" id="portfolio">Портфель и выплаты</h3>
   <div class="product-gallery">
     <a id="screen-overview" data-demo-image href="screens/overview.png"><span class="screen-frame"><img src="screens/overview.png" width="1920" height="1080" loading="lazy"
       alt="Главное с графиком дохода и ближайшими событиями портфеля"></span><strong>Главное</strong>
@@ -305,7 +311,7 @@
       alt="Журнал подтверждённых выплат с суммами по месяцам"></span><strong>Выплаты</strong>
       <span>Сверяйте полученные проценты и смотрите, когда придёт следующая выплата.</span></a>
   </div>
-  <h3 class="screen-group-title">Анализ и история</h3>
+  <h3 class="screen-group-title" id="analysis">Анализ и история</h3>
   <div class="product-gallery">
     <a id="screen-analysis" data-demo-image href="screens/analysis.png"><span class="screen-frame"><img src="screens/analysis.png" width="1920" height="1080" loading="lazy"
       alt="Анализ с лимитами страхования по банкам и графиком окончания вкладов"></span><strong>Анализ · Сохранность и сроки</strong>
@@ -318,8 +324,8 @@
 
 <section id="features" class="wrap">
   <span class="kicker">Возможности</span>
-  <h2 class="sec-title">Не только ставки: портфель, счета и анализ</h2>
-  <p class="sec-lead">Программа собирает ставки с сайтов банков, ведёт ваши деньги в одном месте и помогает зарабатывать больше: показывает, где выгоднее именно на вашу сумму и срок, и что с этим делать дальше.</p>
+  <h2 class="sec-title">Сравните условия на вашу сумму</h2>
+  <p class="sec-lead">Укажите сумму и срок в приложении. Сравните ожидаемый доход и условия выплаты процентов. Перед открытием вклада проверьте тариф в банке.</p>
   <div class="example" id="interest-example">
     <div>
       <span class="kicker">Пример на год</span>
@@ -345,14 +351,13 @@
   </div>
   <div class="grid">
 
-    <div class="card rv"><div class="ic">💼</div><h3>Ваш портфель</h3><p>Вклады и накопительные счета в одном списке: итог, доход в месяц, ближайшие окончания, пополнения и снятия. Видно, сколько вы заработали и сколько ещё получите.</p></div>
-    <div class="card rv"><div class="ic">🏦</div><h3>Накопительные счета</h3><p>Ставки счетов сравниваются рядом с вкладами; плавающая ставка и акции учитываются. Счёт можно держать в портфеле и следить, когда банк снизит ставку.</p></div>
-    <div class="card rv"><div class="ic">💡</div><h3>Анализ: как заработать больше</h3><p>«Куда переложить»: где ставка выше вашей. «Что если ставки упадут»: сколько потеряете и что зафиксировать. Лесенка вкладов, здоровье портфеля и реальная доходность с учётом инфляции.</p></div>
-    <div class="card rv"><div class="ic">🧮</div><h3>Доход и налог</h3><p>Расчёт дохода с капитализацией и оценка налога на проценты по правилам года — с понятным объяснением, как всё посчитано.</p></div>
+    <div class="card rv"><div class="ic">💼</div><h3>Ваш портфель</h3><p>Добавьте вклады и счета вручную или из Excel. Отмечайте пополнения и снятия, следите за общим балансом.</p></div>
+    <div class="card rv"><div class="ic">🏦</div><h3>Накопительные счета</h3><p>Сравните ставки и условия начисления процентов на ежедневный или минимальный остаток.</p></div>
+    <div class="card rv"><div class="ic">💡</div><h3>Анализ портфеля</h3><p>Сравните свои ставки с предложениями банков. Посмотрите, как изменится доход при снижении ставок.</p></div>
+    <div class="card rv"><div class="ic">🧮</div><h3>Доход и налог</h3><p>Оцените доход с учётом капитализации и посмотрите предварительный расчёт налога на проценты.</p></div>
     <div class="card rv"><div class="ic">📅</div><h3>Выплаты и календарь</h3><p>Смотрите ожидаемые даты и суммы, отмечайте полученные проценты и сверяйте их с расчётом.</p></div>
-    <div class="card rv"><div class="ic">🛡️</div><h3>Страхование вкладов</h3><p>В России видно, какая часть денег в банке сверх страхового лимита АСВ, — до того, как это станет проблемой.</p></div>
-    <!-- Покажем после выпуска версии с калькулятором валют (1.791.0 и новее): сейчас в скачиваемой версии его ещё нет.
-    <div class="card rv"><div class="ic">💱</div><h3>Валюты и курсы</h3><p>Калькулятор валют по официальным курсам центробанков: сколько ваши рубли в долларах, евро или тенге. Итог портфеля можно показать в любой валюте.</p></div> -->
+    <div class="card rv"><div class="ic">🛡️</div><h3>Страхование вкладов</h3><p>Проверьте, какая сумма в каждом российском банке превышает страховой лимит АСВ.</p></div>
+    <div class="card rv"><div class="ic">💱</div><h3>Курсы валют</h3><p>Пересчитайте сумму по официальному курсу. <a href="help/kalkulyator-valyut.html">Как открыть калькулятор валют</a></p></div>
     <div class="card rv"><div class="ic">🌍</div><h3>Страны и языки</h3><p>Россия, Беларусь, Молдова, Казахстан — со своей валютой. Интерфейс на русском, английском, белорусском, румынском и казахском.</p></div>
   </div>
 </section>
@@ -361,27 +366,26 @@
   <div class="privacy rv">
     <div>
       <span class="kicker">Конфиденциальность</span>
-      <h2 class="sec-title" style="max-width:14ch">Ваши деньги — ваше дело</h2>
+      <h2 class="sec-title" style="max-width:14ch">Где хранятся данные</h2>
       <p class="sec-lead"><strong>На компьютере</strong>Ваши вклады, суммы и отметки о выплатах хранятся локально.</p>
       <p class="sec-lead"><strong>Через интернет</strong>Программа получает ставки банков и проверяет обновления. Для добавления вклада не нужны логин и пароль от банка.</p>
     </div>
     <ul>
-      <li>При обновлении программы ваш портфель сохраняется</li>
-      <li>Нет регистрации, паролей и входа через сторонние сервисы</li>
-      <li>Можно закрыть программу ПИН-кодом и скрыть суммы одним щелчком</li>
-      <li>Резервная копия — по расписанию и с шифрованием</li>
-      <li>Отчёт разработчику — только если вы сами нажали «Отправить»</li>
+      <li>Для работы с портфелем не нужно регистрироваться.</li>
+      <li>Можно скрыть суммы и включить запрос ПИН-кода при запуске.</li>
+      <li><span>Обычная <a href="help/rezervnaya-kopiya.html">копия JSON</a> содержит личные данные без шифрования. Для переноса выберите защищённый файл и сохраните пароль.</span></li>
+      <li><span>Для автоматических копий <a href="help/shifrovat-avtokopii.html">включите шифрование</a> отдельно.</span></li>
+      <li>Перед отправкой отчёта разработчику проверьте его содержимое.</li>
     </ul>
   </div>
 </section>
 
 <section id="download" class="wrap">
   <div class="dl rv">
-    <span class="kicker">Скачать</span>
     <h2 id="platform-title" style="margin-top:10px">Ставка для Windows</h2>
     <p>Для Windows 10 и 11<span data-release-version-line hidden> · версия <b data-release-version></b></span></p>
-    <div class="cta"><a class="btn" id="main-button-2" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать установщик</a>
-      <a class="btn ghost" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases">Все версии</a></div>
+    <div class="cta"><a class="btn" data-setup id="main-button-2" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe">Скачать для Windows</a>
+      <a class="btn ghost" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases">Архив версий</a></div>
     <p><a id="release-news" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest">Что нового</a></p>
     <p>Для установки на личный компьютер права администратора не нужны.</p>
   </div>
@@ -402,20 +406,36 @@
       <code></code><button class="copy-hash" type="button">Скопировать SHA-256</button></p>
     <div class="copy-result" id="hash-status" role="status"></div>
     <p>Откройте PowerShell в папке со скачанным файлом и выполните <code>Get-FileHash .\StavkaApp-win-Setup.exe</code>. Если суммы не совпадают или у вас есть сомнения при предупреждении Windows, закройте окно и не запускайте файл.</p>
-    <p><a href="help/ustanovit-programmu.html">Установка и первый запуск</a></p>
+    <p>Windows может показать предупреждение SmartScreen, если у файла мало загрузок или нет цифровой подписи издателя. Проверьте файл по <a href="help/ustanovit-programmu.html#verify">инструкции</a>.</p>
   </details>
   <details id="news" hidden>
     <summary>Что нового в последней версии</summary>
     <div id="news-body"></div>
+    <p><a id="full-news" href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest">Полное описание выпуска на GitHub ↗</a></p>
   </details>
   <details>
-    <summary>Если что-то не работает или нужно удалить</summary>
-    <p>В программе: значок шестерёнки → Справка → «Отчёт для разработчика…». Удалить: Параметры Windows → Приложения → «Ставка». Короткие ответы на вопросы «как мне…?» — в <a href="help/index.html">справке</a>.</p>
+    <summary>Как программа обновляется</summary>
+    <p>По умолчанию «Ставка» проверяет обновления сама. Когда новая версия готова, перезапустите приложение. Если включена ночная установка и окно скрыто, обновление может установиться ночью.</p>
+    <p><a href="help/ustanovit-programmu.html#updates">Настройки обновлений и ручная проверка</a></p>
+  </details>
+  <details>
+    <summary>Программа не запускается</summary>
+    <p><a href="help/ustanovit-programmu.html#troubleshooting">Что проверить при запуске</a></p>
+  </details>
+  <details>
+    <summary>Как сообщить об ошибке</summary>
+    <p>Откройте «Настройки» → «Справка и поддержка» → «Отчёт для разработчика…». Проверьте отчёт и приложите файл к письму.</p>
+    <p><a href="help/otchet-razrabotchiku.html">Как подготовить отчёт</a></p>
+  </details>
+  <details>
+    <summary>Как удалить «Ставку»</summary>
+    <p>Чтобы сохранить портфель, сначала сделайте <a href="help/rezervnaya-kopiya.html">резервную копию</a>.</p>
+    <p><a href="help/udalit-programmu.html">Удаление приложения и данных</a></p>
   </details>
 </section>
 
 <footer class="wrap">
-  <p>Ставка · вклады, накопительные счета, портфель и анализ · <a href="help/index.html">Справка</a> · <a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases">Выпуски</a></p>
+  <p>Ставка · вклады, накопительные счета, портфель и анализ · <a href="help/index.html">Справка</a> · <a href="https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases">Архив версий</a></p>
   <p>Программа носит справочный характер и не является финансовой консультацией. Ставки собираются с публичных сайтов банков; точные условия уточняйте в банке.</p>
 </footer>
 
@@ -499,17 +519,7 @@
       window.scrollTo({ left: left, top: top, behavior: 'instant' });
     });
   })();
-  // Новая платформа — новая строка здесь: имя, как узнать по браузеру, адрес файла (null — пока нет), подпись под кнопкой.
-  var PLATFORMS = [
-    { name: 'Windows', test: /Windows/i, url: 'https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/latest/download/StavkaApp-win-Setup.exe', label: 'Скачать для Windows' },
-    { name: 'iPhone', test: /iPhone|iPad/i, url: null },
-    { name: 'Android', test: /Android/i, url: null },
-    { name: 'macOS', test: /Macintosh|Mac OS/i, url: null },
-    { name: 'Linux', test: /Linux|X11/i, url: null }
-  ];
   (function () {
-    var ua = navigator.userAgent || '';
-    var found = PLATFORMS.filter(function (p) { return p.test.test(ua); })[0];
     async function copy(value, statusId, message) {
       var status = document.getElementById(statusId);
       status.textContent = '';
@@ -526,15 +536,6 @@
         field.focus();
         field.select();
       }
-    }
-    if ((found && !found.url) || navigator.maxTouchPoints > 0 && /Mobile/i.test(ua)) {
-      document.getElementById('main-button').hidden = true;
-      document.getElementById('platform-note').textContent = 'Для Windows 10 и 11';
-      var share = document.getElementById('copy-site');
-      share.hidden = false;
-      share.addEventListener('click', function () {
-        copy('https://tulle-32.github.io/Project_Tulle_Stavka_Releases/', 'site-status', 'Ссылка скопирована. Отправьте её себе и откройте на компьютере.');
-      });
     }
     // Плавное появление блоков при прокрутке.
     var items = document.querySelectorAll('.rv');
@@ -555,10 +556,10 @@
             document.querySelectorAll('[data-release-version-line]').forEach(function (node) {
               node.hidden = false;
             });
-            var releaseLink = document.getElementById('release-news');
+            var releaseLink = document.getElementById('full-news');
             releaseLink.href = 'https://github.com/tulle-32/Project_Tulle_Stavka_Releases/releases/tag/' + encodeURIComponent(j.tag_name);
-            var heroNews = document.getElementById('hero-news');
-            heroNews.href = releaseLink.href;
+            var entries = document.querySelectorAll('#hero-news, #release-news');
+            entries.forEach(function (link) { link.href = releaseLink.href; });
             var setup = (j.assets || []).find(function (asset) { return asset.name === 'StavkaApp-win-Setup.exe'; });
             if (setup && /^sha256:[0-9a-f]{64}$/i.test(setup.digest || '')) {
               var digest = document.getElementById('release-digest');
@@ -573,28 +574,29 @@
               });
             }
           }
-          // Описание выпуска — простой текст: «- пункт» становится списком, строка со значком — подзаголовком.
-          if (j.body) {
-            var box = document.getElementById('news-body'), list = null, count = 0;
-            j.body.split(/\r?\n/).forEach(function (line) {
-              line = line.trim();
-              if (!line || count > 24) { return; }
-              if (/^[-*]\s+/.test(line)) {
-                if (!list) { list = document.createElement('ul'); box.appendChild(list); }
-                var li = document.createElement('li'); li.textContent = line.replace(/^[-*]\s+/, '').replace(/\*\*/g, ''); list.appendChild(li); count++;
-              } else {
-                list = null;
-                var h = document.createElement(/^(✨|🔧|##)/.test(line) ? 'h3' : 'p'); h.textContent = line.replace(/^#+\s*/, '').replace(/\*\*/g, ''); box.appendChild(h); count++;
-              }
+          // Только главный раздел описания выпуска. Для старого формата берём первый пункт.
+          if (!j.tag_name || !j.body) { return; }
+          var lines = j.body.split(/\r?\n/).map(function (line) { return line.trim(); });
+          var start = lines.findIndex(function (line) { return /^#+.*Главное в обновлении/i.test(line); });
+          var list = document.createElement('ul');
+          for (var i = start + 1; i < lines.length; i++) {
+            var line = lines[i];
+            if (start >= 0 && /^#/.test(line)) { break; }
+            if (!/^[-*]\s+/.test(line)) { continue; }
+            var li = document.createElement('li');
+            li.textContent = line.replace(/^[-*]\s+/, '').replace(/\*\*|\x60/g, '');
+            list.appendChild(li);
+            if (start < 0) { break; }
+          }
+          if (list.children.length) {
+            document.getElementById('news-body').appendChild(list);
+            var news = document.getElementById('news');
+            news.hidden = false;
+            entries.forEach(function (link) {
+              link.href = '#news';
+              link.addEventListener('click', function () { news.open = true; });
             });
-            if (box.childNodes.length) {
-              var news = document.getElementById('news');
-              news.hidden = false;
-              if (heroNews) {
-                heroNews.href = '#news';
-                heroNews.addEventListener('click', function () { news.open = true; });
-              }
-            }
+            if (location.hash === '#news') { news.open = true; news.scrollIntoView(); }
           }
         })
         .catch(function () {});
