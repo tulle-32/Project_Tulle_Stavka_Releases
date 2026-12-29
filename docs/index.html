@@ -65,7 +65,6 @@
     outline:2px solid var(--accent); outline-offset:4px; border-radius:14px;
   }
   .screen-frame { display:block; }
-  .demo-viewer .demo-viewer-toggle { display:none; }
   /* просмотр снимка */
   .product-demo a { display:block; }
   [data-demo-image][aria-haspopup] { cursor:zoom-in; }
@@ -89,7 +88,13 @@
     font:inherit; font-weight:700; color:#111827; background:#f8fafc; cursor:pointer;
   }
   .demo-viewer button span { font-size:1.4em; line-height:1; }
-  .demo-viewer button:hover { background:#dbeafe; }
+  .demo-viewer button { min-width:44px; justify-content:center; background:transparent; color:var(--fg); border:0; }
+  .demo-viewer button:hover { background:var(--surface); }
+  .demo-viewer button:disabled { opacity:.4; cursor:default; }
+  .demo-viewer output { margin-right:auto; align-self:center; font-size:.9rem; font-variant-numeric:tabular-nums; }
+  .demo-viewer .screen-frame { overflow:auto; max-height:calc(100dvh - 110px); overscroll-behavior:contain; }
+  .demo-viewer[data-zoom] { width:min(96vw,1600px); }
+  .demo-viewer[data-zoom] img { max-width:none; max-height:none; }
   .demo-viewer button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .demo-viewer img {
     display:block; max-width:100%; height:auto;
@@ -99,25 +104,27 @@
   .release-digest { overflow-wrap:anywhere; }
   @media (max-width:680px) {
     .product-gallery { grid-template-columns:1fr; }
-    .product-demo .screen-frame, .product-gallery .screen-frame, .demo-viewer[data-detail] .screen-frame {
+    .product-demo .screen-frame, .product-gallery .screen-frame {
       position:relative; overflow:hidden; aspect-ratio:1.6;
       border:1px solid var(--line); border-radius:14px;
     }
     /* Один исходный снимок. Для каждого экрана указана точка, которую оставляем в центре кадра. */
-    .product-demo .screen-frame img, .product-gallery .screen-frame img, .demo-viewer[data-detail] img {
+    .product-demo .screen-frame img, .product-gallery .screen-frame img {
       position:absolute; top:50%; left:50%; width:var(--crop-width, 430%); max-width:none; max-height:none;
       border:0; border-radius:0; transform:translate(var(--crop-x, -34%), var(--crop-y, -38%));
     }
-    #screen-rates, .demo-viewer[data-screen="screen-rates"] { --crop-x:-88%; --crop-y:-42%; }
-    #screen-accounts, .demo-viewer[data-screen="screen-accounts"] { --crop-x:-88%; --crop-y:-42%; }
-    #screen-compare, .demo-viewer[data-screen="screen-compare"] { --crop-width:290%; --crop-x:-39%; --crop-y:-35%; }
-    #screen-overview, .demo-viewer[data-screen="screen-overview"], .demo-viewer[data-screen="hero"] { --crop-width:240%; --crop-x:-35%; --crop-y:-52%; }
-    #screen-portfolio, .demo-viewer[data-screen="screen-portfolio"] { --crop-x:-88%; --crop-y:-53%; }
-    #screen-payouts, .demo-viewer[data-screen="screen-payouts"] { --crop-width:235%; --crop-x:-77.5%; --crop-y:-46%; }
-    #screen-analysis, .demo-viewer[data-screen="screen-analysis"] { --crop-width:225%; --crop-x:-34%; --crop-y:-33%; }
-    #screen-history, .demo-viewer[data-screen="screen-history"] { --crop-width:230%; --crop-x:-36%; --crop-y:-33%; }
+    #screen-rates { --crop-x:-88%; --crop-y:-42%; }
+    #screen-accounts { --crop-x:-88%; --crop-y:-42%; }
+    #screen-compare { --crop-width:290%; --crop-x:-39%; --crop-y:-35%; }
+    #screen-overview { --crop-width:240%; --crop-x:-35%; --crop-y:-52%; }
+    #screen-portfolio { --crop-x:-88%; --crop-y:-53%; }
+    #screen-payouts { --crop-width:235%; --crop-x:-77.5%; --crop-y:-46%; }
+    #screen-analysis { --crop-width:225%; --crop-x:-34%; --crop-y:-33%; }
+    #screen-history { --crop-width:230%; --crop-x:-36%; --crop-y:-33%; }
     .demo-viewer { width:calc(100% - 24px); }
-    .demo-viewer .demo-viewer-toggle { display:inline-flex; }
+    .demo-viewer form { gap:4px; padding:4px 8px; align-items:center; }
+    .demo-viewer button { font-size:1.25rem; padding-inline:8px; }
+    .demo-viewer .screen-frame { max-height:calc(100dvh - 100px); }
   }
   .hero { padding-block:84px 40px; text-align:center; }
   .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:.88rem; }
@@ -143,6 +150,7 @@
   .card h3 { font-size:1.2rem; margin-bottom:8px; } .card p { margin:0; color:var(--muted); font-size:.99rem; }
   .privacy { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center; background:var(--privacy-bg); border:1px solid var(--line); border-radius:28px; padding:clamp(26px,5vw,56px); }
   .privacy ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .privacy a { text-decoration:underline; text-underline-offset:.18em; }
   .privacy li { display:flex; gap:12px; color:var(--muted); } .privacy li::before { content:"✓"; color:var(--ok); font-weight:800; }
 
   /* скачать */
@@ -208,7 +216,8 @@
   }
   @media (max-width:680px) {
     .hero .cta .ghost { display:none; }
-    .hero .pc-copy.btn { font-size:1rem; padding-inline:14px; }
+    [data-release-version-line] { white-space:nowrap; }
+    .cta:has(.pc-copy) { flex-direction:column; gap:4px; align-items:center; }
     .hero h1 { font-size:clamp(1.55rem,7.95vw,3rem); }
     .hero .meta { margin-block:12px 6px; }
     .hero .eyebrow { font-size:.83rem; border-radius:14px; }
@@ -372,10 +381,10 @@
     </div>
     <ul>
       <li>Для работы с портфелем не нужно регистрироваться.</li>
-      <li>Можно скрыть суммы и включить запрос ПИН-кода при запуске.</li>
+      <li><span>Можно <a href="help/skryt-summy-i-pin.html">скрыть суммы и настроить ПИН-код</a> для входа.</span></li>
       <li><span>Обычная <a href="help/rezervnaya-kopiya.html">копия JSON</a> содержит личные данные без шифрования. Для переноса выберите защищённый файл и сохраните пароль.</span></li>
       <li><span>Для автоматических копий <a href="help/shifrovat-avtokopii.html">включите шифрование</a> отдельно.</span></li>
-      <li>Перед отправкой отчёта разработчику проверьте его содержимое.</li>
+      <li><span>Проверьте, <a href="help/otchet-razrabotchiku.html">что входит в отчёт</a>, прежде чем отправлять его разработчику.</span></li>
     </ul>
   </div>
 </section>
@@ -442,8 +451,10 @@
 <dialog class="demo-viewer" id="demo-viewer" aria-label="Просмотр снимка">
   <div class="demo-viewer-panel">
     <form method="dialog">
-      <button class="demo-viewer-toggle" type="button" aria-controls="demo-viewer-image">Весь снимок</button>
-      <button autofocus><span aria-hidden="true">×</span> Закрыть</button>
+      <button type="button" aria-label="Уменьшить" data-minus>−</button>
+      <button type="button" aria-label="Увеличить" data-plus>+</button>
+      <output aria-label="Масштаб">100 %</output>
+      <button autofocus aria-label="Закрыть"><span aria-hidden="true">×</span></button>
     </form>
     <div class="screen-frame" id="demo-viewer-image"><img alt=""></div>
   </div>
@@ -456,14 +467,25 @@
     if (typeof viewer.showModal !== 'function') { return; }
 
     var image = viewer.querySelector('img');
-    var toggle = viewer.querySelector('.demo-viewer-toggle');
+    var frame = image.parentElement;
+    var plus = viewer.querySelector('[data-plus]');
+    var minus = viewer.querySelector('[data-minus]');
+    var scale = 1;
     var opener;
     var left, top;
     var pressedBackdrop = false;
 
-    function setDetail(detail) {
-      viewer.toggleAttribute('data-detail', detail);
-      toggle.textContent = detail ? 'Весь снимок' : 'Крупный фрагмент';
+    function zoom(next) {
+      var x = (frame.scrollLeft + frame.clientWidth / 2) / (frame.scrollWidth || 1);
+      var y = (frame.scrollTop + frame.clientHeight / 2) / (frame.scrollHeight || 1);
+      scale = Math.max(1, Math.min(next, 5));
+      viewer.toggleAttribute('data-zoom', scale > 1);
+      image.style.width = scale > 1 ? (scale * 100) + '%' : '';
+      viewer.querySelector('output').textContent = (scale * 100) + ' %';
+      minus.disabled = scale === 1;
+      plus.disabled = scale === 5;
+      frame.scrollLeft = x * frame.scrollWidth - frame.clientWidth / 2;
+      frame.scrollTop = y * frame.scrollHeight - frame.clientHeight / 2;
     }
 
     function openImage(link) {
@@ -475,14 +497,14 @@
       var title = link.querySelector('strong');
       viewer.setAttribute('aria-label', title ? title.textContent : 'Главный экран «Ставки»');
       viewer.dataset.screen = link.id || 'hero';
-      setDetail(!!link.id);
+      zoom(1);
       document.documentElement.classList.add('demo-viewer-open');
       viewer.showModal();
     }
 
-    toggle.addEventListener('click', function () {
-      setDetail(!viewer.hasAttribute('data-detail'));
-    });
+    plus.addEventListener('click', function () { zoom(scale + 0.5); });
+    minus.addEventListener('click', function () { zoom(scale - 0.5); });
+    image.addEventListener('click', function () { zoom(scale > 1 ? 1 : 2); });
     document.querySelectorAll('[data-demo-image]').forEach(function (link) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', function (event) {

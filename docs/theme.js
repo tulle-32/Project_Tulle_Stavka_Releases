@@ -63,18 +63,12 @@
     var ua = navigator.userAgent || '';
     if (!/Android|iPhone|iPad|Mobile|Macintosh|Mac OS|Linux|X11|CrOS/i.test(ua)) { return; }
     var url = 'https://tulle-32.github.io/Project_Tulle_Stavka_Releases/';
-    var note = document.getElementById('platform-note');
-    if (note) { note.textContent = 'Откройте ссылку на компьютере с Windows 10 или 11'; }
-    var title = document.getElementById('platform-title');
-    if (title) { title.textContent = 'Продолжите на компьютере'; }
-    document.querySelectorAll('[data-setup], [data-download-nav]').forEach(function (link) {
-      var nav = link.hasAttribute('data-download-nav');
+    document.querySelectorAll('.cta [data-setup]').forEach(function (link) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = link.className + ' pc-copy';
-      button.textContent = nav ? 'Для ПК' : 'Скопировать ссылку для ПК';
-      if (nav) { button.setAttribute('aria-label', 'Для ПК — скопировать ссылку'); }
-      link.replaceWith(button);
+      button.className = 'pc-copy';
+      button.textContent = 'Скопировать ссылку для ПК';
+      link.after(button);
 
       var status = document.createElement('div');
       status.className = 'pc-status';
@@ -85,7 +79,7 @@
         status.textContent = '';
         try {
           await navigator.clipboard.writeText(url);
-          status.textContent = 'Ссылка скопирована. Отправьте её себе и откройте на ПК с Windows.';
+          status.textContent = 'Ссылка скопирована. Откройте её на компьютере с Windows.';
         } catch (e) {
           var field = document.createElement('input');
           field.readOnly = true;
@@ -96,15 +90,8 @@
           field.focus();
           field.select();
         }
-        if (nav) {
-          var close = document.createElement('button');
-          close.type = 'button';
-          close.textContent = 'Закрыть';
-          close.addEventListener('click', function () { status.textContent = ''; button.focus(); });
-          status.appendChild(close);
-        }
       });
-      if (!nav && navigator.share && button.closest('.cta')) {
+      if (navigator.share) {
         var share = document.createElement('button');
         share.type = 'button';
         share.className = 'pc-share';
